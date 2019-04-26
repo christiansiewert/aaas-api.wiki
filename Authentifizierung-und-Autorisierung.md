@@ -1,0 +1,1 @@
+AaaS-API beinhaltet eine Implementierung von [RFC-7519](https://tools.ietf.org/html/rfc7519) ([JSON Web Token](https://jwt.io/)).
