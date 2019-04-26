@@ -1,1 +1,0 @@
-Mit _API as a Service_ können Sie APIs bauen und veröffentlichen.
