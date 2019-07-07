@@ -10,4 +10,4 @@ Inhaltsverzeichnis
 
 1.) Grundlegendes_
 
-.. _Grundlegendes: de/01_grundlegendes.rst
+.. _Grundlegendes: 01_grundlegendes.rst
