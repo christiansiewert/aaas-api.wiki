@@ -1,5 +1,9 @@
+**********************
+API as a Service - API
+**********************
+
 .. toctree::
-   :caption: API as Service - API Dokumentation
+   :caption: AaaS-API Dokumentation
    :maxdepth: 2
 
    01_willkommen
