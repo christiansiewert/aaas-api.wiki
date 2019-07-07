@@ -1,12 +1,6 @@
-API as a Service - API - Dokumentation
-======================================
+.. toctree::
+   :caption: AaaS-API Dokumentation
+   :maxdepth: 2
 
-Willkommen zur Dokumentation von AaaS-API.
-
-*API as a Service* ermöglicht das konzipieren, entwerfen und erstellen von PHP-APIs über eine entsprechende Benutzeroberfläche. Die Benutzeroberfläche ist eine eigenständige Applikation und vom Rest des Systems separiert. Im folgenden finden Sie die Dokumentation der API von *API as a Service*.
-
-Inhaltsverzeichnis
-------------------
-
-01.) :doc:`Grundlegendes </01_grundlegendes>`
-
+   01_willkommen
+   02_grundlegendes
