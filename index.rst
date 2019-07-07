@@ -8,6 +8,5 @@ Willkommen zur Dokumentation von AaaS-API.
 Inhaltsverzeichnis
 ------------------
 
-1.) Grundlegendes_
+01.) :doc:`Grundlegendes </grundlegendes>`
 
-.. _Grundlegendes: 01_grundlegendes.rst
