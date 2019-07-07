@@ -9,6 +9,5 @@ Willkommen zur Dokumentation von AaaS-API.
 .. toctree::
    :caption: Aaas-API Dokumentation
    :maxdepth: 2
-   :numbered:
 
    01_grundlegendes
