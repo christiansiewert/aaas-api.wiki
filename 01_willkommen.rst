@@ -1,6 +1,6 @@
-**************************************
-API as a Service - API - Dokumentation
-**************************************
+**********************
+API as a Service - API
+**********************
 
 Willkommen zur Dokumentation von AaaS-API.
 
