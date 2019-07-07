@@ -1,8 +1,5 @@
-**********************
-API as a Service - API
-**********************
-
-Grundlegendes
-=============
+************
+Grundlgendes
+************
 
 test
