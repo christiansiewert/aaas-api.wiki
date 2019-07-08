@@ -24,7 +24,7 @@ Unsere Konfigurationsdateien zur Dienstekomposition mit Docker decken alle Anfor
 Installationsanleitung
 ----------------------
 
-Sie klonen bitte mit *Git* das Projekt in einen Ordner Ihrer Wahl oder laden eine `aktuelle Version`_ herunter und entpacken diese::
+Falls Sie *Git* installiert haben, klonen Sie bitte das Projekt in einen Ordner Ihrer Wahl. Als Alternative dazu können Sie auch eine `aktuelle Version`_ komprimiert herunterladen und entpacken::
 
     $ git clone git@github.com:siewert87/aaas-api.git <DIRECTORY>
     $ cd <DIRECTORY>
