@@ -12,10 +12,10 @@ Wir stellen Ihnen Konfigurationsdateien für `Docker Compose`_ zur Verfügung, m
 - Cacheserver (`Redis`_)
 
 .. _README.md: https://github.com/siewert87/aaas-api/blob/master/README.md
-`Docker Compose`_: https://docs.docker.com/compose/
-`Docker`_: https://www.docker.com/
-`Vagrant VM`_: https://www.vagrantup.com/
-`PHP`_: https://php.net/
-`Nginx`_: https://www.nginx.com/
-`MariaDB`_: https://mariadb.org/
-`Redis`_: https://redis.io/
+.. _Docker Compose: https://docs.docker.com/compose/
+.. _Docker: https://www.docker.com/
+.. _Vagrant VM: https://www.vagrantup.com/
+.. _PHP: https://php.net/
+.. _Nginx: https://www.nginx.com/
+.. _MariaDB: https://mariadb.org/
+.. _Redis: https://redis.io/
