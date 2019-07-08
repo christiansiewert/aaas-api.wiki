@@ -1,6 +1,11 @@
-*************
+**********
+Einführung
+**********
+
+Im folgenden möchten wir Ihnen die Grundlagen der API von *API as a Service* vermitteln und Sie mit den von uns verwendeten Begrifflichkeiten und deren Definitionen vertraut machen.
+
 Grundlegendes
-*************
+-------------
 
 Um eine API erstellen zu können sind normalerweise eine Reihe von Vorkehrungen notwendig. So muss beispielsweise ein Datenbankentwickler ein entsprechendes Schema entwerfen und bereitstellen und ein Programmierer Schnittstellen entwickeln und implementieren, damit Klienten, Applikationen oder Drittanbieter lesend und schreibend auf das Datenbanksystem zugreifen können.
 
@@ -11,17 +16,20 @@ Begrifflichkeiten
 
 *AaaS-API* bietet die Möglichkeit, ihre *Projekte* in Form von *Repositorien* zu modularisieren. Einem *Repositorium* widerum werden eine Reihe von *Services* (Datenmodelle) zugeordnet, welche ihrerseits Datenbanktabellen aus dem von Ihnen erstellten Schema in Ihrem Datenbanksystem abbilden. Schlussendlich bestehen Services aus *Feldern*, mit denen Sie Ihren Datenmodellen Eigenschaften (Attribute) zuordnen können.
 
-+--------------+---------------------------------------------+--------------------------------+
-|    Begriff   |                  Definition                 |            Beispiel            |
-+--------------+---------------------------------------------+--------------------------------+
-| Projekt      | Ein API-Projekt                             | Webanwendung                   |
-+--------------+---------------------------------------------+--------------------------------+
-| Repositorium | Eine Reihe von Projektmodulen               | Blog, Shop                     |
-+--------------+---------------------------------------------+--------------------------------+
-| Service      | Einem Projektmodul zugeordnete Datenmodelle | Post, Autor, Product, Category |
-+--------------+---------------------------------------------+--------------------------------+
-| Feld         | Einem Service zugeordnete Attribute         | title, name, color, parent     |
-+--------------+---------------------------------------------+--------------------------------+
++--------------+---------------------------------------------+---------------------------------+
+|    Begriff   |                  Definition                 |             Beispiel            |
++--------------+---------------------------------------------+---------------------------------+
+| Projekt      | Ein API-Projekt                             | Webanwendung                    |
++--------------+---------------------------------------------+---------------------------------+
+| Repositorium | Eine Reihe von Projektmodulen               | Blog, Shop                      |
++--------------+---------------------------------------------+---------------------------------+
+| Service      | Einem Projektmodul zugeordnete Datenmodelle | Post, Author, Product, Category |
++--------------+---------------------------------------------+---------------------------------+
+| Feld         | Einem Service zugeordnete Attribute         | title, name, color, parent      |
++--------------+---------------------------------------------+---------------------------------+
+
+Beispiel
+--------
 
 Ihr API-Projekt könnte beispielsweise eine Webanwendung sein, die unter anderem verschiedene Module wie einen Blog und einen Onlineshop beinhaltet. Jedes Modul besteht aus entsprechenden Services:
 
