@@ -21,35 +21,27 @@ Unsere Konfigurationsdateien zur Dienstekomposition mit Docker decken alle Anfor
 Installationsanleitung
 ----------------------
 
-Sie klonen bitte das Projekt in einen Ordner Ihrer Wahl:
-
-.. highlight:: bash $
+Sie klonen bitte das Projekt in einen Ordner Ihrer Wahl::
 
     git clone git@github.com:siewert87/aaas-api.git <DIRECTORY>
 
-Sie installieren bitte die Drittanbieterabhängigkeiten:
-
-.. highlight:: bash $
+Sie installieren bitte die Drittanbieterabhängigkeiten::
 
     cd <DIRECTORY>
     composer install
 
-Wenn Composer mit einem *Out of memory*-Fehler abbricht, deaktivieren Sie bitte die Speicherbegrenzung von Composer:
-
-.. highlight:: bash $
+Wenn Composer mit einem *Out of memory*-Fehler abbricht, deaktivieren Sie bitte die Speicherbegrenzung von Composer::
 
     COMPOSER_MEMORY_LIMIT=-1 composer install
 
-Sie erzeugen bitte ein Public-Key-Zertifikat zur späteren Verifizierung von JWT-Access-Tokens. Bei der Erzeugung werden Sie nach einer Passphrase gefragt, welche Sie bitte anschließend als Umgebungsvariable in der Datei ``.env`` unterhalb des Wurzelverzeichnisses eintragen. Der Name der Umgebungsvariable lautet ``JWT_PASSPHRASE`` und ist standardmäßig auf ``app!`` gesetzt.
-
-.. highlight:: bash $
+Sie erzeugen bitte ein Public-Key-Zertifikat zur späteren Verifizierung von JWT-Access-Tokens. Bei der Erzeugung werden Sie nach einer Passphrase gefragt, welche Sie bitte anschließend als Umgebungsvariable in der Datei ``.env`` unterhalb des Wurzelverzeichnisses eintragen::
 
     openssl genrsa -out config/jwt/private.pem -aes256 4096
     openssl rsa -pubout -in config/jwt/private.pem -out config/jwt/public.pem
 
-Sie finden innerhalb der ``.env``-Datei außerdem noch die Umgebungsvariablen ``DATABASE_USER``, ``DATABASE_PASSWORD`` und ``DATABASE_NAME``. Hier tragen Sie bitte die entsprechenden Informationen ein, damit unsere Anwendung auf Ihr Datenbanksystem zugreifen kann. Schlussendlich migrieren Sie bitte Ihre leere Datenbank auf den Ausgangszustand unserer Applikation:
+Der Name der Umgebungsvariable lautet ``JWT_PASSPHRASE`` und ist standardmäßig auf ``app!`` gesetzt.
 
-.. highlight:: bash $
+Sie finden innerhalb der ``.env``-Datei außerdem noch die Umgebungsvariablen ``DATABASE_USER``, ``DATABASE_PASSWORD`` und ``DATABASE_NAME``. Hier tragen Sie bitte die entsprechenden Informationen ein, damit unsere Anwendung auf Ihr Datenbanksystem zugreifen kann. Schlussendlich migrieren Sie bitte Ihre leere Datenbank auf den Ausgangszustand unserer Applikation::
 
     php bin/console doctrine:migrations:migrate --no-interaction
 
