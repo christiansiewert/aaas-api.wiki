@@ -25,25 +25,29 @@ Installationsanleitung
 
 Sie klonen bitte das Projekt in einen Ordner Ihrer Wahl::
 
-    git clone git@github.com:siewert87/aaas-api.git <DIRECTORY>
+    $ git clone git@github.com:siewert87/aaas-api.git <DIRECTORY>
+    $ cd <DIRECTORY>
 
-Sie installieren bitte die Drittanbieterabhängigkeiten::
+.. Hint:: Wenn Sie - wie von uns empfohlen - *Docker Compose* benutzen, dann müssen Sie jetzt ``docker-compose up`` ausführen, um die einzelnen Dienste, wie den Anwendungsserver oder den Webserver, zu starten. Außerdem müssen Sie allen folgenden Kommandos ``docker-compose exec php`` voranstellen, um das Kommando auf dem entsprechenden *PHP-Container* Ihrer Docker-Umgebung auszuführen. Sie können als Alternative dazu auch ``docker-compose exec php /bin/bash`` ausführen, um eine *Linux-Shell* auf dem *PHP-Container* zu starten.
 
-    cd <DIRECTORY>
-    composer install
+Sie installieren anschließend bitte die Drittanbieterabhängigkeiten::
+
+    $ composer install
 
 Wenn Composer mit einem *Out of memory*-Fehler abbricht, deaktivieren Sie bitte die Speicherbegrenzung von Composer::
 
-    COMPOSER_MEMORY_LIMIT=-1 composer install
+    $ COMPOSER_MEMORY_LIMIT=-1 composer install
 
-Sie erzeugen bitte ein Public-Key-Zertifikat zur späteren Verifizierung von *JWT-Access-Tokens*. Bei der Erzeugung werden Sie nach einer *Passphrase* gefragt, welche Sie bitte anschließend als Umgebungsvariable in der Datei ``.env`` unterhalb des Wurzelverzeichnisses eintragen. Der Name der Umgebungsvariable lautet ``JWT_PASSPHRASE`` und ist standardmäßig auf ``app!`` gesetzt::
+Sie erzeugen bitte ein *Public-Key-Zertifikat* zur späteren Verifizierung von *JWT-Access-Tokens*. Bei der Erzeugung werden Sie nach einer *Passphrase* gefragt, welche Sie bitte anschließend als Umgebungsvariable in der Datei ``.env`` unterhalb des Wurzelverzeichnisses eintragen. Der Name der Umgebungsvariable lautet ``JWT_PASSPHRASE`` und ist standardmäßig auf ``app!`` gesetzt::
 
-    openssl genrsa -out config/jwt/private.pem -aes256 4096
-    openssl rsa -pubout -in config/jwt/private.pem -out config/jwt/public.pem
+    $ openssl genrsa -out config/jwt/private.pem -aes256 4096
+    $ openssl rsa -pubout -in config/jwt/private.pem -out config/jwt/public.pem
 
 Sie finden innerhalb der ``.env``-Datei außerdem noch die Umgebungsvariablen ``DATABASE_USER``, ``DATABASE_PASSWORD`` und ``DATABASE_NAME``. Hier tragen Sie bitte die entsprechenden Informationen ein, damit unsere Anwendung auf Ihr Datenbanksystem zugreifen kann. Schlussendlich migrieren Sie bitte Ihre leere Datenbank auf den Ausgangszustand unserer Applikation::
 
-    php bin/console doctrine:migrations:migrate --no-interaction
+    $ php bin/console doctrine:migrations:migrate --no-interaction
+
+Sie haben *AaaS-API* damit erfolgreich installiert und können unsere Anwendung nun benutzen.
 
 .. _README.md: https://github.com/siewert87/aaas-api/blob/master/README.md
 .. _Docker Compose: https://docs.docker.com/compose/
