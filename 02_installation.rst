@@ -4,26 +4,27 @@
 Installation
 ************
 
-Wenn Sie *AaaS-API* ausprobieren möchten, verwenden Sie bestenfalls die sich in der `README.md`_ befindliche Installationsanleitung aus unserem öffentlich zugänglichen *Github Repositorium*. Der Vollständigkeit halber bieten wir Ihnen auch hier eine Anleitung zur Installation unserer Applikation an.
+Wenn Sie *AaaS-API* ausprobieren möchten, verwenden Sie bestenfalls die sich in der `README.md`_ befindliche Installationsanleitung aus unserem öffentlich zugänglichen *Github Repositorium*. Der Vollständigkeit halber bieten wir Ihnen auch aber hier eine Anleitung zur Installation unserer Applikation an.
 
 Wir stellen Ihnen Konfigurationsdateien für `Docker Compose`_ zur Verfügung, mit denen Sie *AaaS-API* isoliert vom Rest Ihres Systems betreiben können. Wenn Sie zur Orchestrierung der für *AaaS-API* benötigten Dienste keine Containervirtualisierung mit `Docker`_ verwenden wollen, sondern zur Ausführung stattdessen eine virtuelle Maschine wie `Vagrant`_  bevorzugen oder wenn Sie unsere Applikation nativ auf einem Ihrer Rechner betreiben möchten, dann muss Ihr System eine Reihe an Anforderungen erfüllen.
 
 Anforderungen
 -------------
 
-- Anwendungsserver: `PHP`_ in der Version >= 7.1.3 und `Composer`_ zur Verwaltung von Drittanbieterabhängigkeiten.
+- Anwendungsserver: `PHP`_ in der Version >= 7.1.3.
 - Webserver: Wir empfehlen `Nginx`_. Sie finden eine Konfigurationsdatei für PHP-FPM unter *config/docker/etc*.
 - Datenbankserver: Wir empfehlen `MariaDB`_ in der Version >= 10.2.7. Sie können auch `MySQL`_ in der Version >= 5.7.8 benutzen.
-- Cacheserver: `Redis`_
-- Versionsverwaltungssystem: `Git`_
+- Cacheserver: `Redis`_.
+- `Composer`_ zur Verwaltung von Drittanbieterabhängigkeiten.
 - `OpenSSL`_ zur Erzeugung kryptografischer Schlüssel.
+- `Git`_ als Versionsverwaltungssystem. (Optional)
 
 Unsere Konfigurationsdateien zur Dienstekomposition mit Docker decken alle Anforderungen an das Endsystem ab. Wir empfehlen dementsprechend sowohl für ihre Entwicklungs- als auch für Ihre Produktivumgebung die Verwendung von Docker. Zur Verwaltung Ihrer Docker-Umgebungen empfehlen wir `Portainer`_ oder `Rancher`_.
 
 Installationsanleitung
 ----------------------
 
-Sie klonen bitte das Projekt in einen Ordner Ihrer Wahl::
+Sie klonen bitte mit *Git* das Projekt in einen Ordner Ihrer Wahl oder laden eine `aktuelle Version`_ herunter und entpacken diese::
 
     $ git clone git@github.com:siewert87/aaas-api.git <DIRECTORY>
     $ cd <DIRECTORY>
@@ -55,6 +56,7 @@ Sie haben *AaaS-API* damit erfolgreich installiert und können unsere Anwendung 
 .. _Vagrant: https://www.vagrantup.com/
 .. _Portainer: https://www.portainer.io/
 .. _Rancher: https://rancher.com/
+.. _aktuelle Version: https://github.com/siewert87/aaas-api/releases
 .. _PHP: https://php.net/
 .. _Composer: https://getcomposer.org/
 .. _Nginx: https://www.nginx.com/
