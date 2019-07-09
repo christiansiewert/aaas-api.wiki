@@ -39,7 +39,7 @@ Unser System kann API-Ressourcen in unterschiedlichen Formaten serialisieren und
 
 Als Alternative dazu können Sie auch einen Format-Suffix anhängen::
 
-    https://API_HOST/API_RESSOURCE.json # ".json" ist der Suffix. Der API-Server antwortet dann im JSON-Format.
+    https://API_HOST/URI_PREFIX/API_RESSOURCE.json # ".json" ist der Suffix. Der API-Server antwortet dann im JSON-Format.
 
 HTTP-Requests
 -------------
