@@ -9,7 +9,7 @@ Wenn Sie *AaaS-API* erfolgreich installiert haben, können Sie anfangen Ihre Pro
 Endpunkt-Präfixe
 ----------------
 
-Wir separieren die von Ihnen entworfene und von uns erstellte API von unserem System mittels URI-Präfixen. So können Sie unsere API-Ressourcen vor Ihren API-Konsumenten verbergen respektive später die Zugangsberechtigungen per Zugriffslisten (ACL) steuern.
+Wir separieren die von Ihnen entworfene und von uns erstellte API von unserem System mittels URI-Präfixen. So können Sie unsere API-Ressourcen vor Ihren API-Konsumenten verbergen oder später die Zugangsberechtigungen per Zugriffslisten (ACL) steuern.
 
 +-----------------+-----------------------------------------------------------------+
 |  **URI-Präfix** |                       **Definition**                            |
