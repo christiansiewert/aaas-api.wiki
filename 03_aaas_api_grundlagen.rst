@@ -143,7 +143,7 @@ Unsere API stellt Ihnen applikationsübergreifend die HTTP-Methoden ``GET``, ``P
 Eingebettete Relationen
 -----------------------
 
-Wie Ihnen sicherlich schon aufgefallen ist, serialisiert unser System eingebettete Relationen über dereferenzierbare IRIs. Sie müssen dementsprechend zusätzliche HTTP-Requests absetzen um Details der entsprechenden Objekte zu erhalten. Aus Gründen der Leistungsfähigkeit ist allerdings manchmal sinnvoller zusätzliche HTTP-Requests zu vermeiden, sondern stattdessen den API-Server anzuweisen die Details der entsprechenden Relationen ergänzend zu serialisieren. Sie können dafür von uns implementierte Serialisierungsgruppen benutzen.
+Wie Ihnen sicherlich schon aufgefallen ist, serialisiert unser System eingebettete Relationen über dereferenzierbare IRIs. Sie müssen dementsprechend zusätzliche HTTP-Requests absetzen um Details der entsprechenden Objekte zu erhalten. Aus Gründen der Leistungsfähigkeit ist es allerdings manchmal sinnvoller zusätzliche HTTP-Requests zu vermeiden, sondern stattdessen den API-Server anzuweisen die Details der entsprechenden Relationen ergänzend zu serialisieren. Sie können dafür von uns implementierte Serialisierungsgruppen benutzen.
 
 .. _cURL: https://curl.haxx.se/
 .. _Restlet-Client: https://restlet.com/modules/client
