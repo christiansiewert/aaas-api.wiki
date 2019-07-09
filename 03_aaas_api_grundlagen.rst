@@ -123,6 +123,11 @@ Wenn Sie statt der Kollektion nur auf eine einzelne Ressource zugreifen möchten
         "relation": null
     }
 
+Eingebettete Relationen
+-----------------------
+
+Wie Ihnen sicherlich schon aufgefallen ist, serialisiert unser System eingebettete Relationen über dereferenzierbare IRIs. Sie müssen dementsprechend zusätzliche HTTP-Requests absetzen um Details der entsprechenden Objekte zu erhalten. Aus Gründen der Leistungsfähigkeit ist allerdings manchmal sinnvoller zusätzliche HTTP-Requests zu vermeiden, sondern stattdessen den API-Server anzuweisen die entsprechenden Relationen zusätzlich zu serialisieren. Sie können dafür von uns implementierte Serialisierungsgruppen benutzen.
+
 HTTP-Methoden
 -------------
 
