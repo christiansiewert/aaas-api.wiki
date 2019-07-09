@@ -39,7 +39,7 @@ Wenn Composer mit einem *Out of memory*-Fehler abbricht, deaktivieren Sie bitte 
 
     $ COMPOSER_MEMORY_LIMIT=-1 composer install
 
-Sie erzeugen bitte ein öffentliches und privates *TLS-Zertifikat* zur späteren Verifizierung von *JWT-Access-Tokens*. Bei der Erzeugung werden Sie nach einer *Passphrase* gefragt, welche Sie bitte anschließend als Umgebungsvariable in der Datei `.env`_ unterhalb des Wurzelverzeichnisses eintragen. Der Name der Umgebungsvariable lautet ``JWT_PASSPHRASE`` und ist standardmäßig auf ``app!`` gesetzt::
+Sie erzeugen bitte ein *RSA-Schlüsselpaar* zur späteren Verifizierung von *JWT-Access-Tokens*. Bei der Erzeugung werden Sie nach einer *Passphrase* gefragt, welche Sie bitte anschließend als Umgebungsvariable in der Datei `.env`_ unterhalb des Wurzelverzeichnisses eintragen. Der Name der Umgebungsvariable lautet ``JWT_PASSPHRASE`` und ist standardmäßig auf ``app!`` gesetzt::
 
     $ openssl genrsa -out config/jwt/private.pem -aes256 4096
     $ openssl rsa -pubout -in config/jwt/private.pem -out config/jwt/public.pem
