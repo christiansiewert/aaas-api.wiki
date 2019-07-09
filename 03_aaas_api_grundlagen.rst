@@ -84,6 +84,44 @@ Wenn Sie statt der Kollektion nur auf eine einzelne Ressource zugreifen möchten
         "/aaas/repository_services/3"
       ]
     }
+::
+
+    curl -X GET "https://localhost/aaas/repository_services/1" -H "accept: application/json"
+
+.. code-block:: JSON
+
+    {
+      "id": 1,
+      "name": "Article",
+      "description": "Articles for our blog repository.",
+      "type": "list",
+      "repository": "/aaas/project_repositories/1",
+      "serviceFields": [
+        "/aaas/service_fields/1",
+        "/aaas/service_fields/2"
+      ]
+    }
+::
+
+    curl -X GET "https://localhost/aaas/service_fields/1" -H "accept: application/json"
+
+.. code-block:: JSON
+
+    {
+        "id": 1,
+        "name": "title",
+        "description": "Title for our blog post.",
+        "dataType": "string",
+        "length": 255,
+        "isUnique": false,
+        "isNullable": false,
+        "dataTypePrecision": null,
+        "dataTypeScale": null,
+        "service": "/aaas/repository_services/1",
+        "options": [],
+        "assertions": [],
+        "relation": null
+    }
 
 HTTP-Methoden
 -------------
