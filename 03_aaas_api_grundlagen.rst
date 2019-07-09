@@ -19,33 +19,31 @@ Wir separieren die von Ihnen entworfenen und von uns erstellte API von unserem S
 | /api            | Zugriff auf Ressourcen der von uns generierten API (Ihr System) |
 +-----------------+-----------------------------------------------------------------+
 
-AaaS-API HTTP-Header
---------------------
+HTTP-Header
+-----------
 
-Unser System kann API-Ressourcen in unterschiedlichen Formaten serialisieren und deserialisieren. So unterstützen wir neben *JavaScript Object Notation* (JSON) auch *JavaScript Object Notation für verlinkte Daten* (JSON-LD). Eventuell werden wir in Zukunft weitere Formate anbieten. Je nachdem, in welchen Format Sie Ihre Anfragen stellen oder in welchem Format Sie unsere Antworten erwarten, müssen Sie entweder einen *HTTP-Header* bei der Anfrage mitschicken oder einen *Format-Suffix* an die entsprechende *API-URI* anhängen.
+Unser System kann API-Ressourcen in unterschiedlichen Formaten serialisieren und deserialisieren. So unterstützen wir neben *JavaScript Object Notation* (JSON) auch *JavaScript Object Notation für verlinkte Daten* (JSON-LD). Eventuell werden wir in Zukunft weitere Formate anbieten. Je nachdem, in welchen Format Sie Ihre Anfragen stellen oder in welchem Format Sie unsere Antworten erwarten, müssen Sie entweder einen HTTP-Header bei der Anfrage mitschicken oder einen Format-Suffix an die entsprechende API-URI anhängen.
 
-+--------------------------------+------------------------------------------------------------------------------+
-|        **HTTP-Header**         |                              **Definition**                                  |
-+--------------------------------+------------------------------------------------------------------------------+
-| accept: application/json       | Ihr HTTP-Client akzeptiert nur JSON. Die API antwortet im JSON-Format        |
-+--------------------------------+------------------------------------------------------------------------------+
-| Content-Type: application/json | Sie schicken im HTTP-Request-Body valides JSON                               |
-+--------------------------------+------------------------------------------------------------------------------+
++--------------------------------+-----------------------------------------------------------------------------------+
+|        **HTTP-Header**         |                              **Definition**                                       |
++--------------------------------+-----------------------------------------------------------------------------------+
+| accept: application/json       | Ihr HTTP-Client erwartet JSON. Unsere API antwortet im JSON-Format.               |
++--------------------------------+-----------------------------------------------------------------------------------+
+| Content-Type: application/json | Unsere API erwartet valides JSON. Sie schicken im HTTP-Request-Body valides JSON. |
++--------------------------------+-----------------------------------------------------------------------------------+
 
-Als Alternative dazu können Sie auch einen *Format-Suffix* anhängen::
+Als Alternative dazu können Sie auch einen Format-Suffix anhängen::
 
-    https://API_HOST/API_RESSOURCE.json
+    https://API_HOST/API_RESSOURCE.json # Der API-Server antwortet im JSON-Format
 
-Der API-Server antwortet dann im *JSON-Format*.
+HTTP-Requests
+-------------
 
-AaaS-API HTTP-Requests
-----------------------
-
-Wenn Sie *AaaS-API* ohne unsere grafische Benutzeroberfläche verwenden oder wenn Sie eine eigene Benutzeroberfläche entwickeln möchten, dann müssen Sie sich mit unseren API-Endpunkten vertraut machen. Bei unseren *API-URIs* gilt grundsätzlich, dass Sie mit Ihrem *HTTP-Client* die entsprechende *HTTP-Methode* angeben und anschließend eine *HTTP-Anfrage* an einen unserer API-Endpunkte stellen::
+Wenn Sie *AaaS-API* ohne unsere grafische Benutzeroberfläche verwenden oder wenn Sie eine eigene Benutzeroberfläche entwickeln möchten, dann müssen Sie sich mit unseren API-Endpunkten vertraut machen. Bei unseren API-URIs gilt grundsätzlich, dass Sie mit Ihrem HTTP-Client die entsprechende HTTP-Methode angeben und anschließend eine HTTP-Anfrage an einen unserer API-Endpunkte stellen::
 
     {HTTP_METHOD} https:// {AAAS_API_HOST} /aaas/ {AAAS_API_RESOURCE} . {FORMAT} ? {PARAMS[]=value}
 
-``FORMAT`` und ``PARAMS`` sind dabei optional. Um sich eine Liste aller Projekte ausgeben zu lassen, könnten Sie folgende *HTTP-GET*-Anfrage stellen::
+``FORMAT`` und ``PARAMS`` sind dabei optional. Um sich eine Liste aller Projekte ausgeben zu lassen, könnten Sie folgende HTTP-GET-Anfrage stellen::
 
     GET https://localhost/aaas/projects
 
@@ -53,10 +51,10 @@ Wenn Sie statt der Kollektion nur auf eine einzelne Ressource zugreifen möchten
 
     GET https://localhost/aaas/projects/{id}
 
-AaaS-API HTTP-Methoden
-----------------------
+HTTP-Methoden
+-------------
 
-Unsere API stellt Ihnen applikationsübergreifend die HTTP-Methoden `GET`, `PUT`, `POST` und `DELETE` zur Verfügung.
+Unsere API stellt Ihnen applikationsübergreifend die HTTP-Methoden ``GET``, ``PUT``, ``POST`` und ``DELETE`` zur Verfügung.
 
 +--------------+----------------------------------------------+
 |  **Methode** |                **Definition**                |
