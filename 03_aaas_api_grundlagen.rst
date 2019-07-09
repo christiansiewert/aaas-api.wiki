@@ -32,7 +32,7 @@ Unser System kann API-Ressourcen in unterschiedlichen Formaten serialisieren und
 +--------------------------------+-----------------------------------------------------------------------------------+
 |        **HTTP-Header**         |                              **Definition**                                       |
 +--------------------------------+-----------------------------------------------------------------------------------+
-| accept: application/json       | Ihr HTTP-Client erwartet JSON. Unsere API antwortet im JSON-Format.               |
+| Accept: application/json       | Ihr HTTP-Client erwartet JSON. Unsere API antwortet im JSON-Format.               |
 +--------------------------------+-----------------------------------------------------------------------------------+
 | Content-Type: application/json | Unsere API erwartet valides JSON. Sie schicken im HTTP-Request-Body valides JSON. |
 +--------------------------------+-----------------------------------------------------------------------------------+
