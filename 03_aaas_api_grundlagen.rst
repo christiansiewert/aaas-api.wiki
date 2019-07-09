@@ -25,14 +25,14 @@ AaaS-API HTTP-Header
 Unser System kann API-Ressourcen in unterschiedlichen Formaten serialisieren und deserialisieren. So unterstützen wir neben *JavaScript Object Notation* (JSON) auch *JavaScript Object Notation für verlinkte Daten* (JSON-LD). Eventuell werden wir in Zukunft weitere Formate anbieten. Je nachdem, in welchen Format Sie Ihre Anfragen stellen oder in welchem Format Sie unsere Antworten erwarten, müssen Sie entweder einen HTTP-Header bei der Anfrage mitschicken oder einen *Format-Suffix* an die entsprechende API-URI anhängen.
 
 +--------------------------------+------------------------------------------------------------------------------+
-|  **HTTP-Header**               |                              **Definition**                                  |
+|        **HTTP-Header**         |                              **Definition**                                  |
 +--------------------------------+------------------------------------------------------------------------------+
 | accept: application/json       | Ihr HTTP-Client akzeptiert nur JSON. Die API antwortet im JSON-Format        |
 +------------------+--------------------------------------------------------------------------------------------+
 | Content-Type: application/json | Sie schicken im HTTP-Request-Body valides JSON                               |
 +------------------+--------------------------------------------------------------------------------------------+
 
-Als Alternative dazu können Sie auch einen *Format-Suffix* anhängen: `https://API_HOST/API_RESSOURCE.json`. Der API-Server antwortet dann im *JSON-Format*.
+Als Alternative dazu können Sie auch einen *Format-Suffix* anhängen: ``https://API_HOST/API_RESSOURCE.json``. Der API-Server antwortet dann im *JSON-Format*.
 
 AaaS-API HTTP-Requests
 ----------------------
@@ -41,7 +41,7 @@ Wenn Sie *AaaS-API* ohne unsere grafische Benutzeroberfläche verwenden oder wen
 
     {HTTP_METHOD} https:// {AAAS_API_HOST} /aaas/ {AAAS_API_RESOURCE} . {FORMAT} ? {PARAMS[]=value}
 
-`FORMAT` und `PARAMS` sind dabei optional. Um sich eine Liste aller Projekte ausgeben zu lassen, könnten Sie folgende HTTP-GET-Anfrage stellen::
+``FORMAT`` und ``PARAMS`` sind dabei optional. Um sich eine Liste aller Projekte ausgeben zu lassen, könnten Sie folgende HTTP-GET-Anfrage stellen::
 
     GET https://localhost/aaas/projects
 
