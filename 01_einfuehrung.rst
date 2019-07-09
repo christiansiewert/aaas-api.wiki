@@ -17,7 +17,7 @@ Begrifflichkeiten
 *AaaS-API* bietet die Möglichkeit, ihre *Projekte* in Form von *Repositorien* zu modularisieren. Einem *Repositorium* widerum können eine Reihe von *Services* (Datenmodelle) zugeordnet werden, welche ihrerseits Datenbanktabellen aus dem von Ihnen erstellten Schema in Ihrem Datenbanksystem abbilden. Schlussendlich bestehen Services aus *Feldern*, mit denen Sie Ihren Datenmodellen Eigenschaften (Datenattribute) zuordnen können.
 
 +--------------+---------------------------------------------+---------------------------------+
-|    Begriff   |                  Definition                 |             Beispiel            |
+|  **Begriff** |                **Definition**               |           **Beispiel**          |
 +--------------+---------------------------------------------+---------------------------------+
 | Projekt      | Eines Ihrer API-Projekte                    | Webanwendung                    |
 +--------------+---------------------------------------------+---------------------------------+
