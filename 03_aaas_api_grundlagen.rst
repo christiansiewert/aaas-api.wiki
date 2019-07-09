@@ -78,7 +78,6 @@ Wenn Sie statt der Kollektion nur auf eine einzelne Ressource zugreifen möchten
       "id": 1,
       "name": "Blog",
       "description": "Blog repository holds services for our blog.",
-      "project": "/projects/1/build",
       "services": [
         "/aaas/repository_services/1",
         "/aaas/repository_services/2",
