@@ -143,7 +143,336 @@ Unsere API stellt Ihnen applikationsübergreifend die HTTP-Methoden ``GET``, ``P
 Eingebettete Relationen
 -----------------------
 
-Wie Ihnen sicherlich schon aufgefallen ist, serialisiert unser System eingebettete Relationen über dereferenzierbare IRIs. Sie müssen dementsprechend zusätzliche HTTP-Requests absetzen um Details der entsprechenden Objekte zu erhalten. Aus Gründen der Leistungsfähigkeit ist es allerdings manchmal sinnvoller zusätzliche HTTP-Requests zu vermeiden, sondern stattdessen den API-Server anzuweisen die Details der entsprechenden Relationen ergänzend zu serialisieren. Sie können dafür von uns implementierte Serialisierungsgruppen benutzen.
+Wie Ihnen sicherlich schon aufgefallen ist, serialisiert unser System eingebettete Relationen über dereferenzierbare IRIs. Sie müssen dementsprechend zusätzliche HTTP-Requests absetzen um Details der entsprechenden Objekte zu erhalten. Aus Gründen der Leistungsfähigkeit ist es allerdings manchmal sinnvoller zusätzliche HTTP-Requests zu vermeiden, sondern stattdessen den API-Server anzuweisen die Details der entsprechenden Relationen ergänzend zu serialisieren. Sie können dafür von uns implementierte Serialisierungsgruppen benutzen. Für Projekte, Repositorien, Services und deren Felder geben wir Ihnen hier schon einmal einen kleinen Überblick. Sie erfahren mehr auf den nächsten Seiten.
+
++--------------+-------------------------------------------------+
+|  **Gruppe**  |                **Erklärung**                    |
++--------------+-------------------------------------------------+
+| project      | Serialisiert ``project``-Attribute              |
++--------------+-------------------------------------------------+
+| repository   | Serialisiert ``repository``-Attribute           |
++--------------+-------------------------------------------------+
+| service      | Serialisiert ``service``-Attribute              |
++--------------+-------------------------------------------------+
+| field        | Serialisiert ``field``-Attribute                |
++--------------+-------------------------------------------------+
+| option       | Serialisiert ``option``-Attribute (Feldoptionen |
++--------------+-------------------------------------------------+
+
+::
+
+    curl -X GET "https://localhost/aaas/projects/1?groups[]=project&groups[]=repository&groups[]=service&groups[]=field&groups[]=option" -H "accept: application/json"
+
+.. code-block:: JSON
+
+    {
+        "id": 1,
+        "name": "My Online Shop",
+        "description": "My fance online shop which uses AaaS.",
+        "repositories": [
+            {
+                "id": 2,
+                "name": "Catalog",
+                "description": "Catalog repository holds services for our catalog.",
+                "services": [
+                    {
+                        "id": 4,
+                        "name": "Product",
+                        "description": "Products service for our catalog repository.",
+                        "type": "list",
+                        "serviceFields": [
+                            {
+                                "id": 6,
+                                "name": "name",
+                                "description": "The actual product name.",
+                                "dataType": "string",
+                                "length": 255,
+                                "isUnique": false,
+                                "isNullable": false,
+                                "dataTypePrecision": null,
+                                "dataTypeScale": null,
+                                "options": [
+                                    {
+                                        "id": 1,
+                                        "name": "default",
+                                        "value": "A fancy product"
+                                    },
+                                    {
+                                        "id": 2,
+                                        "name": "comment",
+                                        "value": "The name of our product."
+                                    }
+                                ],
+                                "assertions": [
+                                ],
+                                "relation": null
+                            },
+                            {
+                                "id": 7,
+                                "name": "description",
+                                "description": "The product description.",
+                                "dataType": "text",
+                                "length": 4096,
+                                "isUnique": false,
+                                "isNullable": false,
+                                "dataTypePrecision": null,
+                                "dataTypeScale": null,
+                                "options": [
+                                ],
+                                "assertions": [
+                                ],
+                                "relation": null
+                            },
+                            {
+                                "id": 8,
+                                "name": "prize",
+                                "description": "The product prize.",
+                                "dataType": "float",
+                                "length": 10,
+                                "isUnique": false,
+                                "isNullable": true,
+                                "dataTypePrecision": 2,
+                                "dataTypeScale": 3,
+                                "options": [
+                                ],
+                                "assertions": [
+                                ],
+                                "relation": null
+                            },
+                            {
+                                "id": 13,
+                                "name": "detail",
+                                "description": "Product details",
+                                "dataType": "relation",
+                                "length": 255,
+                                "isUnique": false,
+                                "isNullable": false,
+                                "dataTypePrecision": null,
+                                "dataTypeScale": null,
+                                "options": [
+                                ],
+                                "assertions": [
+                                ],
+                                "relation": "/aaas/field_relations/1"
+                            }
+                        ]
+                    },
+                    {
+                        "id": 5,
+                        "name": "Category",
+                        "description": "Categories for our catalog repository.",
+                        "type": "tree",
+                        "serviceFields": [
+                            {
+                                "id": 10,
+                                "name": "numProducts",
+                                "description": "The actual number of products of this category.",
+                                "dataType": "integer",
+                                "length": null,
+                                "isUnique": false,
+                                "isNullable": false,
+                                "dataTypePrecision": null,
+                                "dataTypeScale": null,
+                                "options": [
+                                    {
+                                        "id": 3,
+                                        "name": "unsigned",
+                                        "value": "true"
+                                    }
+                                ],
+                                "assertions": [
+                                ],
+                                "relation": null
+                            },
+                            {
+                                "id": 9,
+                                "name": "name",
+                                "description": "The category name.",
+                                "dataType": "string",
+                                "length": 255,
+                                "isUnique": true,
+                                "isNullable": false,
+                                "dataTypePrecision": null,
+                                "dataTypeScale": null,
+                                "options": [
+                                ],
+                                "assertions": [
+                                ],
+                                "relation": null
+                            },
+                            {
+                                "id": 14,
+                                "name": "products",
+                                "description": "Products belonging to a category.",
+                                "dataType": "relation",
+                                "length": null,
+                                "isUnique": false,
+                                "isNullable": false,
+                                "dataTypePrecision": null,
+                                "dataTypeScale": null,
+                                "options": [
+                                ],
+                                "assertions": [
+                                ],
+                                "relation": "/aaas/field_relations/2"
+                            }
+                        ]
+                    },
+                    {
+                        "id": 6,
+                        "name": "ProductDetail",
+                        "description": "Details for our products.",
+                        "type": "list",
+                        "serviceFields": [
+                            {
+                                "id": 11,
+                                "name": "size",
+                                "description": "Product size",
+                                "dataType": "integer",
+                                "length": 255,
+                                "isUnique": false,
+                                "isNullable": false,
+                                "dataTypePrecision": null,
+                                "dataTypeScale": null,
+                                "options": [
+                                ],
+                                "assertions": [
+                                ],
+                                "relation": null
+                            },
+                            {
+                                "id": 12,
+                                "name": "color",
+                                "description": "Product color",
+                                "dataType": "string",
+                                "length": 20,
+                                "isUnique": false,
+                                "isNullable": false,
+                                "dataTypePrecision": null,
+                                "dataTypeScale": null,
+                                "options": [
+                                ],
+                                "assertions": [
+                                ],
+                                "relation": null
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": 1,
+                "name": "Blog",
+                "description": "Blog repository holds services for our blog.",
+                "services": [
+                    {
+                        "id": 1,
+                        "name": "Article",
+                        "description": "Articles for our blog repository.",
+                        "type": "list",
+                        "serviceFields": [
+                            {
+                                "id": 1,
+                                "name": "title",
+                                "description": "Title for our blog post.",
+                                "dataType": "string",
+                                "length": 255,
+                                "isUnique": false,
+                                "isNullable": false,
+                                "dataTypePrecision": null,
+                                "dataTypeScale": null,
+                                "options": [
+                                ],
+                                "assertions": [
+                                ],
+                                "relation": null
+                            },
+                            {
+                                "id": 2,
+                                "name": "post",
+                                "description": "The actual blog post.",
+                                "dataType": "text",
+                                "length": 8192,
+                                "isUnique": false,
+                                "isNullable": false,
+                                "dataTypePrecision": null,
+                                "dataTypeScale": null,
+                                "options": [
+                                ],
+                                "assertions": [
+                                ],
+                                "relation": null
+                            }
+                        ]
+                    },
+                    {
+                        "id": 2,
+                        "name": "Label",
+                        "description": "Labels for our blog repository.",
+                        "type": "list",
+                        "serviceFields": [
+                            {
+                                "id": 3,
+                                "name": "value",
+                                "description": "The label value.",
+                                "dataType": "string",
+                                "length": 255,
+                                "isUnique": false,
+                                "isNullable": false,
+                                "dataTypePrecision": null,
+                                "dataTypeScale": null,
+                                "options": [
+                                ],
+                                "assertions": [
+                                ],
+                                "relation": null
+                            }
+                        ]
+                    },
+                    {
+                        "id": 3,
+                        "name": "Comment",
+                        "description": "Comments for our blog repository.",
+                        "type": "list",
+                        "serviceFields": [
+                            {
+                                "id": 4,
+                                "name": "author",
+                                "description": "The author of the comment.",
+                                "dataType": "string",
+                                "length": 255,
+                                "isUnique": false,
+                                "isNullable": false,
+                                "dataTypePrecision": null,
+                                "dataTypeScale": null,
+                                "options": [
+                                ],
+                                "assertions": [
+                                ],
+                                "relation": null
+                            },
+                            {
+                                "id": 5,
+                                "name": "timestamp",
+                                "description": "The timestamp of the comment.",
+                                "dataType": "datetime",
+                                "length": 8,
+                                "isUnique": false,
+                                "isNullable": false,
+                                "dataTypePrecision": null,
+                                "dataTypeScale": null,
+                                "options": [
+                                ],
+                                "assertions": [
+                                ],
+                                "relation": null
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
 
 .. _cURL: https://curl.haxx.se/
 .. _Restlet-Client: https://restlet.com/modules/client
