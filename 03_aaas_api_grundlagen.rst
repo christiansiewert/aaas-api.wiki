@@ -70,7 +70,21 @@ Der API-Server gibt Ihnen dann die entsprechende Kollektion zurück:
 
 Wenn Sie statt der Kollektion nur auf eine einzelne Ressource zugreifen möchten, dann müssen Sie noch einen eineindeutigen Schlüssel angeben, der für jede unserer und später auch Ihrer API-Ressourcen existiert::
 
-    GET https://localhost/aaas/projects/{id}
+    curl -X GET "https://localhost/aaas/project_repositories/1" -H "accept: application/json"
+
+.. code-block:: JSON
+
+    {
+      "id": 1,
+      "name": "Blog",
+      "description": "Blog repository holds services for our blog.",
+      "project": "/projects/1/build",
+      "services": [
+        "/aaas/repository_services/1",
+        "/aaas/repository_services/2",
+        "/aaas/repository_services/3"
+      ]
+    }
 
 HTTP-Methoden
 -------------
