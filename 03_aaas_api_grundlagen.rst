@@ -22,7 +22,7 @@ Wir separieren die von Ihnen entworfene und von uns erstellte API von unserem Sy
 HTTP-Clients
 ------------
 
-Zum Afragen der API-Endpunkte können Sie einen HTTP-Client Ihrer Wahl benutzen. Im Prinzip reicht dafür schon das Kommandozeilen-Programm `cURL`_. Wir empfehlen `Postman`_ oder die Chrome-Erweiterung `Restlet Client`_.
+Zum Afragen der API-Endpunkte können Sie einen HTTP-Client Ihrer Wahl benutzen. Im Prinzip reicht dafür schon das Kommandozeilen-Programm `cURL`_. Wir empfehlen `Postman`_ oder die Chrome-Erweiterung `Restlet-Client`_.
 
 HTTP-Header
 -----------
@@ -103,5 +103,5 @@ Unsere API stellt Ihnen applikationsübergreifend die HTTP-Methoden ``GET``, ``P
 +--------------+----------------------------------------------+
 
 .. _cURL: https://curl.haxx.se/
-.. _Restlet Client:: https://restlet.com/modules/client
+.. _Restlet-Client: https://restlet.com/modules/client
 .. _Postman: https://www.getpostman.com/
