@@ -9,7 +9,7 @@ Wenn Sie *AaaS-API* erfolgreich installiert haben, können Sie anfangen Ihre Pro
 Endpunkt-Präfixe
 ----------------
 
-Wir separieren die von Ihnen entworfenen und von uns erstellte API von unserem System mittels URI-Präfixen. So können Sie unsere API-Ressourcen vor Ihren API-Konsumenten verbergen respektive später die Zugangsberechtigungen per Zugriffslisten (ACL) steuern.
+Wir separieren die von Ihnen entworfene und von uns erstellte API von unserem System mittels URI-Präfixen. So können Sie unsere API-Ressourcen vor Ihren API-Konsumenten verbergen respektive später die Zugangsberechtigungen per Zugriffslisten (ACL) steuern.
 
 +-----------------+-----------------------------------------------------------------+
 |  **URI-Präfix** |                       **Definition**                            |
@@ -18,6 +18,11 @@ Wir separieren die von Ihnen entworfenen und von uns erstellte API von unserem S
 +-----------------+-----------------------------------------------------------------+
 | /api            | Zugriff auf Ressourcen der von uns generierten API (Ihr System) |
 +-----------------+-----------------------------------------------------------------+
+
+HTTP-Clients
+------------
+
+Zum Afragen der API-Endpunkte können Sie einen HTTP-Client Ihrer Wahl benutzen. Im Prinzip reicht dafür schon das Kommandozeilen-Programm `cURL`_. Wir empfehlen `Postman`_ oder die Chrome-Erweiterung `Restlet Client`_.
 
 HTTP-Header
 -----------
@@ -34,18 +39,34 @@ Unser System kann API-Ressourcen in unterschiedlichen Formaten serialisieren und
 
 Als Alternative dazu können Sie auch einen Format-Suffix anhängen::
 
-    https://API_HOST/API_RESSOURCE.json # Der API-Server antwortet im JSON-Format
+    https://API_HOST/API_RESSOURCE.json # ".json" ist der Suffix. Der API-Server antwortet dann im JSON-Format.
 
 HTTP-Requests
 -------------
 
-Wenn Sie *AaaS-API* ohne unsere grafische Benutzeroberfläche verwenden oder wenn Sie eine eigene Benutzeroberfläche entwickeln möchten, dann müssen Sie sich mit unseren API-Endpunkten vertraut machen. Bei unseren API-URIs gilt grundsätzlich, dass Sie mit Ihrem HTTP-Client die entsprechende HTTP-Methode angeben und anschließend eine HTTP-Anfrage an einen unserer API-Endpunkte stellen::
+Wenn Sie *AaaS-API* ohne unsere grafische Benutzeroberfläche verwenden oder wenn Sie eine eigene Benutzeroberfläche entwickeln möchten, dann müssen Sie sich mit unseren API-Endpunkten vertraut machen. Bei unseren API-URIs gilt grundsätzlich, dass Sie mit Ihrem HTTP-Client die entsprechende HTTP-Methode angeben und anschließend eine HTTP-Anfrage an einen unserer Endpunkte stellen::
 
-    {HTTP_METHOD} https:// {AAAS_API_HOST} /aaas/ {AAAS_API_RESOURCE} . {FORMAT} ? {PARAMS[]=value}
+    HTTP_METHOD https://AAAS_API_HOST/aaas/API_RESOURCE.FORMAT?PARAMS[]=value
 
-``FORMAT`` und ``PARAMS`` sind dabei optional. Um sich eine Liste aller Projekte ausgeben zu lassen, könnten Sie folgende HTTP-GET-Anfrage stellen::
+``FORMAT`` und ``PARAMS`` sind optional. Um sich eine Liste aller API-Projekte ausgeben zu lassen, könnten Sie folgende HTTP-GET-Anfrage stellen::
 
-    GET https://localhost/aaas/projects
+    curl -X GET "https://localhost/aaas/projects" -H "accept: application/json"
+
+Der API-Server gibt Ihnen dann die entsprechende Kollektion zurück:
+
+.. code-block:: JSON
+
+    [
+      {
+        "id": 1,
+        "name": "My Online Shop",
+        "description": "My fance online shop which uses AaaS.",
+        "repositories": [
+          "/aaas/project_repositories/1",
+          "/aaas/project_repositories/2"
+        ]
+      }
+    ]
 
 Wenn Sie statt der Kollektion nur auf eine einzelne Ressource zugreifen möchten, dann müssen Sie noch einen eineindeutigen Schlüssel angeben, der für jede unserer und später auch Ihrer API-Ressourcen existiert::
 
@@ -67,3 +88,7 @@ Unsere API stellt Ihnen applikationsübergreifend die HTTP-Methoden ``GET``, ``P
 +--------------+----------------------------------------------+
 | DELETE       | Sie löschen eine Ressource vom Server        |
 +--------------+----------------------------------------------+
+
+.. _cURL: https://curl.haxx.se/
+.. _Restlet Client:: https://restlet.com/modules/client
+.. _Postman: https://www.getpostman.com/
