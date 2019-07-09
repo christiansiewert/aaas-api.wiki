@@ -2,7 +2,7 @@
 Einführung
 **********
 
-Im folgenden möchten wir Ihnen die Grundlagen der API von *API as a Service* vermitteln und Sie mit den von uns verwendeten Begrifflichkeiten und deren Definitionen vertraut machen.
+Im Folgenden möchten wir Ihnen die Grundlagen der API von *API as a Service* vermitteln und Sie mit den von uns verwendeten Begrifflichkeiten und deren Definitionen vertraut machen.
 
 Grundlegendes
 -------------
