@@ -1,8 +1,8 @@
 .. highlight:: sh
 
-***********************
-Grundlagen der AaaS-API
-***********************
+*******************
+AaaS-API Grundlagen
+*******************
 
 Wenn Sie *AaaS-API* erfolgreich installiert haben, können Sie anfangen Ihre Projekte, Repositorien und Services anzulegen. Wenn Sie damit fertig sind, erstellt unsere Anwendung aus Ihren Projekten sowohl Datenbankschemata als auch entsprechende Programmierschnittstellen, die anschließend von Ihren API-Konsumenten benutzt werden können. Dabei sind eine Reihe von Besonderheiten zu beachten, die wir Ihnen im Folgenden näher bringen wollen.
 
