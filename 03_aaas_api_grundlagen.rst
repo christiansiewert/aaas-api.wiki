@@ -9,7 +9,7 @@ Wenn Sie *AaaS-API* erfolgreich installiert haben, können Sie anfangen Ihre Pro
 Endpunkt-Präfixe
 ----------------
 
-Wir separieren die von Ihnen entworfene und von uns erstellte API von unserem System mittels URI-Präfixen. So können Sie unsere API-Ressourcen vor Ihren API-Konsumenten verbergen oder später die Zugangsberechtigungen per Zugriffslisten (ACL) steuern.
+Wir separieren die von Ihnen entworfene und von uns erstellte API von unserem System mittels URI-Präfixen. So können Sie unsere API-Ressourcen vor Ihren API-Konsumenten verbergen oder dereinst die Zugangsberechtigungen per Zugriffslisten (ACL) steuern.
 
 +-----------------+-----------------------------------------------------------------+
 |  **URI-Präfix** |                       **Definition**                            |
@@ -22,7 +22,7 @@ Wir separieren die von Ihnen entworfene und von uns erstellte API von unserem Sy
 HTTP-Clients
 ------------
 
-Zum Afragen der API-Endpunkte können Sie einen HTTP-Client Ihrer Wahl benutzen. Im Prinzip reicht dafür schon das Kommandozeilen-Programm `cURL`_. Wir empfehlen `Postman`_ oder die Chrome-Erweiterung `Restlet-Client`_.
+Um sich mit *AaaS-API* vertraut zu machen und Anfragen an die API-Endpunkte zu stellen, können Sie einen HTTP-Client Ihrer Wahl benutzen. Im Prinzip reicht dafür schon das Kommandozeilen-Programm `cURL`_. Wir empfehlen `Postman`_ oder die Chrome-Erweiterung `Restlet-Client`_. Wenn Sie *AaaS-API* innerhalb Ihrer Entwicklungsumgebung benutzen, sodass die Umgebungsvariable ``APP_ENV`` innerhalb der `.env`_-Datei auf ``dev`` gesetzt ist, dann können Sie auch `Swagger UI`_ benutzen. Rufen Sie dafür einfach https://localhost in Ihrem Browser auf.
 
 HTTP-Header
 -----------
@@ -47,6 +47,10 @@ HTTP-Requests
 Wenn Sie *AaaS-API* ohne unsere grafische Benutzeroberfläche verwenden oder wenn Sie eine eigene Benutzeroberfläche entwickeln möchten, dann müssen Sie sich mit unseren API-Endpunkten vertraut machen. Bei unseren API-URIs gilt grundsätzlich, dass Sie mit Ihrem HTTP-Client die entsprechende HTTP-Methode angeben und anschließend eine HTTP-Anfrage an einen unserer Endpunkte stellen::
 
     HTTP_METHOD https://AAAS_API_HOST/URI_PREFIX/API_RESOURCE.FORMAT?PARAMS[]=value
+
+Die von uns generierte und später von Ihren API-Konsumenten zu benutzende API beinhaltet zusätzlich noch den Namen des entsprechenden Repositoriums in der URI. So können Sie unter anderem Ihre Zugriffslisten filigraner gestalten::
+
+    HTTP_METHOD https://AAAS_API_HOST/URI_PREFIX/API_REPOSITORY/API_RESOURCE.FORMAT?PARAMS[]=value
 
 ``FORMAT`` und ``PARAMS`` sind optional. Um sich eine Liste aller API-Projekte ausgeben zu lassen, könnten Sie folgende HTTP-GET-Anfrage stellen::
 
@@ -140,10 +144,10 @@ Unsere API stellt Ihnen applikationsübergreifend die HTTP-Methoden ``GET``, ``P
 | DELETE       | Sie löschen eine Ressource vom Server        |
 +--------------+----------------------------------------------+
 
-Eingebettete Relationen
+Eingebettete Ressourcen
 -----------------------
 
-Wie Ihnen sicherlich schon aufgefallen ist, serialisiert unser System eingebettete Relationen über dereferenzierbare IRIs. Sie müssen dementsprechend zusätzliche HTTP-Requests absetzen um Details der entsprechenden Objekte zu erhalten. Aus Gründen der Leistungsfähigkeit ist es allerdings manchmal sinnvoller zusätzliche HTTP-Requests zu vermeiden und stattdessen den API-Server anzuweisen die Details der entsprechenden Relationen ergänzend zu serialisieren. Sie können dafür von uns implementierte Serialisierungsgruppen benutzen. Für Projekte, Repositorien, Services und deren Felder geben wir Ihnen hier schon einmal einen kleinen Überblick. Sie erfahren mehr auf den nächsten Seiten.
+Wie Ihnen sicherlich schon aufgefallen ist, serialisiert unser System eingebettete Ressourcen bzw. Relationen über dereferenzierbare IRIs. Sie müssen dementsprechend zusätzliche HTTP-Requests absetzen um Details der entsprechenden Objekte zu erhalten. Aus Gründen der Leistungsfähigkeit ist es allerdings manchmal sinnvoller zusätzliche HTTP-Requests zu vermeiden und stattdessen den API-Server anzuweisen die Details der entsprechenden Relationen ergänzend zu serialisieren. Sie können dafür von uns implementierte Serialisierungsgruppen benutzen. Für Projekte, Repositorien, Services und deren Felder geben wir Ihnen hier schon einmal einen kleinen Überblick. Sie erfahren mehr auf den nächsten Seiten.
 
 +--------------+----------------------------------------------------+
 |  **Gruppe**  |                **Erklärung**                       |
@@ -160,6 +164,11 @@ Wie Ihnen sicherlich schon aufgefallen ist, serialisiert unser System eingebette
 +--------------+----------------------------------------------------+
 | relation     | Serialisiert ``relation``-Attribute (Feldrelation) |
 +--------------+----------------------------------------------------+
+
+Mit *AaaS-API* haben Sie später ebenfalls die Möglichkeit Serialisierungsgruppen zu erstellen und Ihren API-Konsumenten zur Verfügung zu stellen. In einigen Fällen ist Ihr System dann leistungsfähiger.
+
+Beispiel
+^^^^^^^^
 
 ::
 
@@ -507,3 +516,5 @@ Wie Ihnen sicherlich schon aufgefallen ist, serialisiert unser System eingebette
 .. _cURL: https://curl.haxx.se/
 .. _Restlet-Client: https://restlet.com/modules/client
 .. _Postman: https://www.getpostman.com/
+.. _.env: https://github.com/siewert87/aaas-api/blob/master/.env#L29
+.. _Swagger UI: https://swagger.io/tools/swagger-ui/
