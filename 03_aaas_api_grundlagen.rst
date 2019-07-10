@@ -29,17 +29,19 @@ HTTP-Header
 
 Unser System kann API-Ressourcen in unterschiedlichen Formaten serialisieren und deserialisieren. So unterstützen wir neben *JavaScript Object Notation* (JSON) auch *JavaScript Object Notation für verlinkte Daten* (JSON-LD). Eventuell werden wir in Zukunft weitere Formate anbieten. Je nachdem, in welchen Format Sie Ihre Anfragen stellen oder in welchem Format Sie unsere Antworten erwarten, müssen Sie entweder einen HTTP-Header bei der Anfrage mitschicken oder einen Format-Suffix an die entsprechende API-URI anhängen.
 
-+--------------------------------+-----------------------------------------------------------------------------------+
-|        **HTTP-Header**         |                              **Definition**                                       |
-+--------------------------------+-----------------------------------------------------------------------------------+
-| Accept: application/json       | Ihr HTTP-Client erwartet JSON. Unsere API antwortet im JSON-Format.               |
-+--------------------------------+-----------------------------------------------------------------------------------+
-| Content-Type: application/json | Unsere API erwartet valides JSON. Sie schicken im HTTP-Request-Body valides JSON. |
-+--------------------------------+-----------------------------------------------------------------------------------+
++------------------------+-----------------------+-----------------------------------------------------------------------------------+
+|     **HTTP-Header**    |        **Wert**       |                 **Definition**                                                    |
++------------------------+-----------------------+-----------------------------------------------------------------------------------+
+| Accept                 | application/json      | Ihr HTTP-Client erwartet JSON. Unsere API antwortet im JSON-Format.               |
++------------------------+-----------------------------------------------------------------------------------------------------------+
+| Content-Type           | application/json      | Unsere API erwartet valides JSON. Sie schicken im HTTP-Request-Body valides JSON. |
++------------------------+-----------------------+-----------------------------------------------------------------------------------+
 
 Als Alternative dazu können Sie auch einen Format-Suffix anhängen::
 
-    https://API_HOST/URI_PREFIX/API_RESSOURCE.json # ".json" ist der Suffix. Der API-Server antwortet dann im JSON-Format.
+    https://API_HOST/URI_PREFIX/API_RESSOURCE.json # ".json" ist der Suffix.
+
+Der API-Server antwortet dann im JSON-Format.
 
 HTTP-Requests
 -------------
@@ -149,21 +151,21 @@ Eingebettete Ressourcen
 
 Wie Ihnen sicherlich schon aufgefallen ist, serialisiert unser System eingebettete Ressourcen bzw. Relationen über dereferenzierbare IRIs. Sie müssen dementsprechend zusätzliche HTTP-Requests absetzen um Details der entsprechenden Objekte zu erhalten. Aus Gründen der Leistungsfähigkeit ist es allerdings manchmal sinnvoller zusätzliche HTTP-Requests zu vermeiden und stattdessen den API-Server anzuweisen die Details der entsprechenden Relationen ergänzend zu serialisieren. Sie können dafür von uns implementierte Serialisierungsgruppen benutzen. Für Projekte, Repositorien, Services und deren Felder geben wir Ihnen hier schon einmal einen kleinen Überblick. Sie erfahren mehr auf den nächsten Seiten.
 
-+--------------+----------------------------------------------------+
-|  **Gruppe**  |                **Erklärung**                       |
-+--------------+----------------------------------------------------+
-| project      | Serialisiert ``project``-Attribute                 |
-+--------------+----------------------------------------------------+
-| repository   | Serialisiert ``repository``-Attribute              |
-+--------------+----------------------------------------------------+
-| service      | Serialisiert ``service``-Attribute                 |
-+--------------+----------------------------------------------------+
-| field        | Serialisiert ``field``-Attribute                   |
-+--------------+----------------------------------------------------+
-| option       | Serialisiert ``option``-Attribute (Feldoptionen)   |
-+--------------+----------------------------------------------------+
-| relation     | Serialisiert ``relation``-Attribute (Feldrelation) |
-+--------------+----------------------------------------------------+
++--------------+-----------------------------------------------------------+
+|  **Gruppe**  |                **Erklärung**                              |
++--------------+-----------------------------------------------------------+
+| project      | Serialisiert ``project``-Attribute                        |
++--------------+-----------------------------------------------------------+
+| repository   | Serialisiert ``repository``-Attribute                     |
++--------------+-----------------------------------------------------------+
+| service      | Serialisiert ``service``-Attribute                        |
++--------------+-----------------------------------------------------------+
+| field        | Serialisiert ``field``-Attribute                          |
++--------------+-----------------------------------------------------------+
+| option       | Serialisiert ``option``-Attribute (Feldoptionen)          |
++--------------+-----------------------------------------------------------+
+| relation     | Serialisiert ``relation``-Attribute (Feldrelationen)      |
++--------------+-----------------------------------------------------------+
 
 Mit *AaaS-API* haben Sie später ebenfalls die Möglichkeit Serialisierungsgruppen zu erstellen und Ihren API-Konsumenten zur Verfügung zu stellen. In einigen Fällen ist Ihr System dann leistungsfähiger.
 
