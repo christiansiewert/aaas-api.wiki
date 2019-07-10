@@ -30,14 +30,14 @@ HTTP-Header
 Unser System kann API-Ressourcen in unterschiedlichen Formaten serialisieren und deserialisieren. So unterstützen wir neben *JavaScript Object Notation* (JSON) auch *JavaScript Object Notation für verlinkte Daten* (JSON-LD). Eventuell werden wir in Zukunft weitere Formate anbieten. Je nachdem, in welchen Format Sie Ihre Anfragen stellen oder in welchem Format Sie unsere Antworten erwarten, müssen Sie entweder einen HTTP-Header bei der Anfrage mitschicken oder einen Format-Suffix an die entsprechende API-URI anhängen.
 
 +------------------------+-----------------------+-----------------------------------------------------------------------------------+
-|     **HTTP-Header**    |        **Wert**       |                 **Definition**                                                    |
+|     **HTTP-Header**    |        **Wert**       |                                 **Definition**                                    |
 +------------------------+-----------------------+-----------------------------------------------------------------------------------+
 | Accept                 | application/json      | Ihr HTTP-Client erwartet JSON. Unsere API antwortet im JSON-Format.               |
 +------------------------+-----------------------------------------------------------------------------------------------------------+
 | Content-Type           | application/json      | Unsere API erwartet valides JSON. Sie schicken im HTTP-Request-Body valides JSON. |
 +------------------------+-----------------------+-----------------------------------------------------------------------------------+
 
-Als Alternative dazu können Sie auch einen Format-Suffix anhängen::
+Als Alternative dazu können Sie auch einen Suffix anhängen, der das Ausgabeformat spezifiziert::
 
     https://API_HOST/URI_PREFIX/API_RESSOURCE.json # ".json" ist der Suffix.
 
