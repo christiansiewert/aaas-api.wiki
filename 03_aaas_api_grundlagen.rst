@@ -166,344 +166,342 @@ Wie Ihnen sicherlich schon aufgefallen ist, serialisiert unser System eingebette
 .. toggle-header::
     :header: HTTP-Response **Zeige/Verberge JSON**
 
-    .. code-block:: JSON
-
-        {
-            "id": 1,
-            "name": "My Online Shop",
-            "description": "My fance online shop which uses AaaS.",
-            "repositories": [
-                {
-                    "id": 2,
-                    "name": "Catalog",
-                    "description": "Catalog repository holds services for our catalog.",
-                    "services": [
-                        {
-                            "id": 4,
-                            "name": "Product",
-                            "description": "Products service for our catalog repository.",
-                            "type": "list",
-                            "fields": [
-                                {
-                                    "id": 6,
-                                    "name": "name",
-                                    "description": "The actual product name.",
-                                    "dataType": "string",
-                                    "dataTypePrecision": null,
-                                    "dataTypeScale": null,
-                                    "length": 255,
-                                    "isUnique": false,
-                                    "isNullable": false,
-                                    "options": [
-                                        {
-                                            "id": 1,
-                                            "name": "default",
-                                            "value": "A fancy product"
-                                        },
-                                        {
-                                            "id": 2,
-                                            "name": "comment",
-                                            "value": "The name of our product."
-                                        }
-                                    ],
-                                    "assertions": [
-                                    ],
-                                    "relation": null
-                                },
-                                {
-                                    "id": 7,
-                                    "name": "description",
-                                    "description": "The product description.",
-                                    "dataType": "text",
-                                    "dataTypePrecision": null,
-                                    "dataTypeScale": null,
-                                    "length": 4096,
-                                    "isUnique": false,
-                                    "isNullable": false,
-                                    "options": [
-                                    ],
-                                    "assertions": [
-                                    ],
-                                    "relation": null
-                                },
-                                {
-                                    "id": 8,
-                                    "name": "prize",
-                                    "description": "The product prize.",
-                                    "dataType": "float",
-                                    "dataTypePrecision": 2,
-                                    "dataTypeScale": 3,
-                                    "length": 10,
-                                    "isUnique": false,
-                                    "isNullable": true,
-                                    "options": [
-                                    ],
-                                    "assertions": [
-                                    ],
-                                    "relation": null
-                                },
-                                {
-                                    "id": 13,
-                                    "name": "detail",
-                                    "description": "Product details",
-                                    "dataType": "relation",
-                                    "dataTypePrecision": null,
-                                    "dataTypeScale": null,
-                                    "length": 255,
-                                    "isUnique": false,
-                                    "isNullable": false,
-                                    "options": [
-                                    ],
-                                    "assertions": [
-                                    ],
-                                    "relation": {
+    {
+        "id": 1,
+        "name": "My Online Shop",
+        "description": "My fance online shop which uses AaaS.",
+        "repositories": [
+            {
+                "id": 2,
+                "name": "Catalog",
+                "description": "Catalog repository holds services for our catalog.",
+                "services": [
+                    {
+                        "id": 4,
+                        "name": "Product",
+                        "description": "Products service for our catalog repository.",
+                        "type": "list",
+                        "fields": [
+                            {
+                                "id": 6,
+                                "name": "name",
+                                "description": "The actual product name.",
+                                "dataType": "string",
+                                "dataTypePrecision": null,
+                                "dataTypeScale": null,
+                                "length": 255,
+                                "isUnique": false,
+                                "isNullable": false,
+                                "options": [
+                                    {
                                         "id": 1,
-                                        "type": "OneToOne",
-                                        "targetEntity": "ProductDetail",
-                                        "mappedBy": null,
-                                        "inversedBy": null,
-                                        "orphanRemoval": false,
-                                        "joinColumnName": null,
-                                        "joinColumnReferencedColumnName": "id",
-                                        "joinColumnIsUnique": false,
-                                        "joinColumnIsNullable": true,
-                                        "cascades": [
-                                            "/aaas/relation_cascades/1",
-                                            "/aaas/relation_cascades/2"
-                                        ]
-                                    }
-                                }
-                            ]
-                        },
-                        {
-                            "id": 5,
-                            "name": "Category",
-                            "description": "Categories for our catalog repository.",
-                            "type": "tree",
-                            "fields": [
-                                {
-                                    "id": 10,
-                                    "name": "numProducts",
-                                    "description": "The actual number of products of this category.",
-                                    "dataType": "integer",
-                                    "dataTypePrecision": null,
-                                    "dataTypeScale": null,
-                                    "length": null,
-                                    "isUnique": false,
-                                    "isNullable": false,
-                                    "options": [
-                                        {
-                                            "id": 3,
-                                            "name": "unsigned",
-                                            "value": "true"
-                                        }
-                                    ],
-                                    "assertions": [
-                                    ],
-                                    "relation": null
-                                },
-                                {
-                                    "id": 9,
-                                    "name": "name",
-                                    "description": "The category name.",
-                                    "dataType": "string",
-                                    "dataTypePrecision": null,
-                                    "dataTypeScale": null,
-                                    "length": 255,
-                                    "isUnique": true,
-                                    "isNullable": false,
-                                    "options": [
-                                    ],
-                                    "assertions": [
-                                    ],
-                                    "relation": null
-                                },
-                                {
-                                    "id": 14,
-                                    "name": "products",
-                                    "description": "Products belonging to a category.",
-                                    "dataType": "relation",
-                                    "dataTypePrecision": null,
-                                    "dataTypeScale": null,
-                                    "length": null,
-                                    "isUnique": false,
-                                    "isNullable": false,
-                                    "options": [
-                                    ],
-                                    "assertions": [
-                                    ],
-                                    "relation": {
+                                        "name": "default",
+                                        "value": "A fancy product"
+                                    },
+                                    {
                                         "id": 2,
-                                        "type": "ManyToMany",
-                                        "targetEntity": "Product",
-                                        "mappedBy": null,
-                                        "inversedBy": null,
-                                        "orphanRemoval": false,
-                                        "joinColumnName": null,
-                                        "joinColumnReferencedColumnName": "id",
-                                        "joinColumnIsUnique": false,
-                                        "joinColumnIsNullable": true,
-                                        "cascades": [
-                                        ]
+                                        "name": "comment",
+                                        "value": "The name of our product."
                                     }
-                                }
-                            ]
-                        },
-                        {
-                            "id": 6,
-                            "name": "ProductDetail",
-                            "description": "Details for our products.",
-                            "type": "list",
-                            "fields": [
-                                {
-                                    "id": 11,
-                                    "name": "size",
-                                    "description": "Product size",
-                                    "dataType": "integer",
-                                    "dataTypePrecision": null,
-                                    "dataTypeScale": null,
-                                    "length": 255,
-                                    "isUnique": false,
-                                    "isNullable": false,
-                                    "options": [
-                                    ],
-                                    "assertions": [
-                                    ],
-                                    "relation": null
-                                },
-                                {
-                                    "id": 12,
-                                    "name": "color",
-                                    "description": "Product color",
-                                    "dataType": "string",
-                                    "dataTypePrecision": null,
-                                    "dataTypeScale": null,
-                                    "length": 20,
-                                    "isUnique": false,
-                                    "isNullable": false,
-                                    "options": [
-                                    ],
-                                    "assertions": [
-                                    ],
-                                    "relation": null
-                                }
-                            ]
-                        }
-                    ]
-                },
-                {
-                    "id": 1,
-                    "name": "Blog",
-                    "description": "Blog repository holds services for our blog.",
-                    "services": [
-                        {
-                            "id": 1,
-                            "name": "Article",
-                            "description": "Articles for our blog repository.",
-                            "type": "list",
-                            "fields": [
-                                {
+                                ],
+                                "assertions": [
+                                ],
+                                "relation": null
+                            },
+                            {
+                                "id": 7,
+                                "name": "description",
+                                "description": "The product description.",
+                                "dataType": "text",
+                                "dataTypePrecision": null,
+                                "dataTypeScale": null,
+                                "length": 4096,
+                                "isUnique": false,
+                                "isNullable": false,
+                                "options": [
+                                ],
+                                "assertions": [
+                                ],
+                                "relation": null
+                            },
+                            {
+                                "id": 8,
+                                "name": "prize",
+                                "description": "The product prize.",
+                                "dataType": "float",
+                                "dataTypePrecision": 2,
+                                "dataTypeScale": 3,
+                                "length": 10,
+                                "isUnique": false,
+                                "isNullable": true,
+                                "options": [
+                                ],
+                                "assertions": [
+                                ],
+                                "relation": null
+                            },
+                            {
+                                "id": 13,
+                                "name": "detail",
+                                "description": "Product details",
+                                "dataType": "relation",
+                                "dataTypePrecision": null,
+                                "dataTypeScale": null,
+                                "length": 255,
+                                "isUnique": false,
+                                "isNullable": false,
+                                "options": [
+                                ],
+                                "assertions": [
+                                ],
+                                "relation": {
                                     "id": 1,
-                                    "name": "title",
-                                    "description": "Title for our blog post.",
-                                    "dataType": "string",
-                                    "dataTypePrecision": null,
-                                    "dataTypeScale": null,
-                                    "length": 255,
-                                    "isUnique": false,
-                                    "isNullable": false,
-                                    "options": [
-                                    ],
-                                    "assertions": [
-                                    ],
-                                    "relation": null
-                                },
-                                {
+                                    "type": "OneToOne",
+                                    "targetEntity": "ProductDetail",
+                                    "mappedBy": null,
+                                    "inversedBy": null,
+                                    "orphanRemoval": false,
+                                    "joinColumnName": null,
+                                    "joinColumnReferencedColumnName": "id",
+                                    "joinColumnIsUnique": false,
+                                    "joinColumnIsNullable": true,
+                                    "cascades": [
+                                        "/aaas/relation_cascades/1",
+                                        "/aaas/relation_cascades/2"
+                                    ]
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "id": 5,
+                        "name": "Category",
+                        "description": "Categories for our catalog repository.",
+                        "type": "tree",
+                        "fields": [
+                            {
+                                "id": 10,
+                                "name": "numProducts",
+                                "description": "The actual number of products of this category.",
+                                "dataType": "integer",
+                                "dataTypePrecision": null,
+                                "dataTypeScale": null,
+                                "length": null,
+                                "isUnique": false,
+                                "isNullable": false,
+                                "options": [
+                                    {
+                                        "id": 3,
+                                        "name": "unsigned",
+                                        "value": "true"
+                                    }
+                                ],
+                                "assertions": [
+                                ],
+                                "relation": null
+                            },
+                            {
+                                "id": 9,
+                                "name": "name",
+                                "description": "The category name.",
+                                "dataType": "string",
+                                "dataTypePrecision": null,
+                                "dataTypeScale": null,
+                                "length": 255,
+                                "isUnique": true,
+                                "isNullable": false,
+                                "options": [
+                                ],
+                                "assertions": [
+                                ],
+                                "relation": null
+                            },
+                            {
+                                "id": 14,
+                                "name": "products",
+                                "description": "Products belonging to a category.",
+                                "dataType": "relation",
+                                "dataTypePrecision": null,
+                                "dataTypeScale": null,
+                                "length": null,
+                                "isUnique": false,
+                                "isNullable": false,
+                                "options": [
+                                ],
+                                "assertions": [
+                                ],
+                                "relation": {
                                     "id": 2,
-                                    "name": "post",
-                                    "description": "The actual blog post.",
-                                    "dataType": "text",
-                                    "dataTypePrecision": null,
-                                    "dataTypeScale": null,
-                                    "length": 8192,
-                                    "isUnique": false,
-                                    "isNullable": false,
-                                    "options": [
-                                    ],
-                                    "assertions": [
-                                    ],
-                                    "relation": null
+                                    "type": "ManyToMany",
+                                    "targetEntity": "Product",
+                                    "mappedBy": null,
+                                    "inversedBy": null,
+                                    "orphanRemoval": false,
+                                    "joinColumnName": null,
+                                    "joinColumnReferencedColumnName": "id",
+                                    "joinColumnIsUnique": false,
+                                    "joinColumnIsNullable": true,
+                                    "cascades": [
+                                    ]
                                 }
-                            ]
-                        },
-                        {
-                            "id": 2,
-                            "name": "Label",
-                            "description": "Labels for our blog repository.",
-                            "type": "list",
-                            "fields": [
-                                {
-                                    "id": 3,
-                                    "name": "value",
-                                    "description": "The label value.",
-                                    "dataType": "string",
-                                    "dataTypePrecision": null,
-                                    "dataTypeScale": null,
-                                    "length": 255,
-                                    "isUnique": false,
-                                    "isNullable": false,
-                                    "options": [
-                                    ],
-                                    "assertions": [
-                                    ],
-                                    "relation": null
-                                }
-                            ]
-                        },
-                        {
-                            "id": 3,
-                            "name": "Comment",
-                            "description": "Comments for our blog repository.",
-                            "type": "list",
-                            "fields": [
-                                {
-                                    "id": 4,
-                                    "name": "author",
-                                    "description": "The author of the comment.",
-                                    "dataType": "string",
-                                    "dataTypePrecision": null,
-                                    "dataTypeScale": null,
-                                    "length": 255,
-                                    "isUnique": false,
-                                    "isNullable": false,
-                                    "options": [
-                                    ],
-                                    "assertions": [
-                                    ],
-                                    "relation": null
-                                },
-                                {
-                                    "id": 5,
-                                    "name": "timestamp",
-                                    "description": "The timestamp of the comment.",
-                                    "dataType": "datetime",
-                                    "dataTypePrecision": null,
-                                    "dataTypeScale": null,
-                                    "length": 8,
-                                    "isUnique": false,
-                                    "isNullable": false,
-                                    "options": [
-                                    ],
-                                    "assertions": [
-                                    ],
-                                    "relation": null
-                                }
-                            ]
-                        }
-                    ]
-                }
-            ]
-        }
+                            }
+                        ]
+                    },
+                    {
+                        "id": 6,
+                        "name": "ProductDetail",
+                        "description": "Details for our products.",
+                        "type": "list",
+                        "fields": [
+                            {
+                                "id": 11,
+                                "name": "size",
+                                "description": "Product size",
+                                "dataType": "integer",
+                                "dataTypePrecision": null,
+                                "dataTypeScale": null,
+                                "length": 255,
+                                "isUnique": false,
+                                "isNullable": false,
+                                "options": [
+                                ],
+                                "assertions": [
+                                ],
+                                "relation": null
+                            },
+                            {
+                                "id": 12,
+                                "name": "color",
+                                "description": "Product color",
+                                "dataType": "string",
+                                "dataTypePrecision": null,
+                                "dataTypeScale": null,
+                                "length": 20,
+                                "isUnique": false,
+                                "isNullable": false,
+                                "options": [
+                                ],
+                                "assertions": [
+                                ],
+                                "relation": null
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": 1,
+                "name": "Blog",
+                "description": "Blog repository holds services for our blog.",
+                "services": [
+                    {
+                        "id": 1,
+                        "name": "Article",
+                        "description": "Articles for our blog repository.",
+                        "type": "list",
+                        "fields": [
+                            {
+                                "id": 1,
+                                "name": "title",
+                                "description": "Title for our blog post.",
+                                "dataType": "string",
+                                "dataTypePrecision": null,
+                                "dataTypeScale": null,
+                                "length": 255,
+                                "isUnique": false,
+                                "isNullable": false,
+                                "options": [
+                                ],
+                                "assertions": [
+                                ],
+                                "relation": null
+                            },
+                            {
+                                "id": 2,
+                                "name": "post",
+                                "description": "The actual blog post.",
+                                "dataType": "text",
+                                "dataTypePrecision": null,
+                                "dataTypeScale": null,
+                                "length": 8192,
+                                "isUnique": false,
+                                "isNullable": false,
+                                "options": [
+                                ],
+                                "assertions": [
+                                ],
+                                "relation": null
+                            }
+                        ]
+                    },
+                    {
+                        "id": 2,
+                        "name": "Label",
+                        "description": "Labels for our blog repository.",
+                        "type": "list",
+                        "fields": [
+                            {
+                                "id": 3,
+                                "name": "value",
+                                "description": "The label value.",
+                                "dataType": "string",
+                                "dataTypePrecision": null,
+                                "dataTypeScale": null,
+                                "length": 255,
+                                "isUnique": false,
+                                "isNullable": false,
+                                "options": [
+                                ],
+                                "assertions": [
+                                ],
+                                "relation": null
+                            }
+                        ]
+                    },
+                    {
+                        "id": 3,
+                        "name": "Comment",
+                        "description": "Comments for our blog repository.",
+                        "type": "list",
+                        "fields": [
+                            {
+                                "id": 4,
+                                "name": "author",
+                                "description": "The author of the comment.",
+                                "dataType": "string",
+                                "dataTypePrecision": null,
+                                "dataTypeScale": null,
+                                "length": 255,
+                                "isUnique": false,
+                                "isNullable": false,
+                                "options": [
+                                ],
+                                "assertions": [
+                                ],
+                                "relation": null
+                            },
+                            {
+                                "id": 5,
+                                "name": "timestamp",
+                                "description": "The timestamp of the comment.",
+                                "dataType": "datetime",
+                                "dataTypePrecision": null,
+                                "dataTypeScale": null,
+                                "length": 8,
+                                "isUnique": false,
+                                "isNullable": false,
+                                "options": [
+                                ],
+                                "assertions": [
+                                ],
+                                "relation": null
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
 
 .. _cURL: https://curl.haxx.se/
 .. _Restlet-Client: https://restlet.com/modules/client
