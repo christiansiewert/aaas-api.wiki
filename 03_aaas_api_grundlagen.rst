@@ -100,7 +100,7 @@ Wenn Sie statt der Kollektion nur auf eine einzelne Ressource zugreifen möchten
       "description": "Articles for our blog repository.",
       "type": "list",
       "repository": "/aaas/project_repositories/1",
-      "serviceFields": [
+      "fields": [
         "/aaas/service_fields/1",
         "/aaas/service_fields/2"
       ]
