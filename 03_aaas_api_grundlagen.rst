@@ -163,8 +163,7 @@ Wie Ihnen sicherlich schon aufgefallen ist, serialisiert unser System eingebette
 
     curl -X GET "https://localhost/aaas/projects/1?groups[]=project&groups[]=repository&groups[]=service&groups[]=field&groups[]=option&groups[]=relation" -H "accept: application/json"
 
-.. toggle-header::
-    :header: HTTP-Response **Zeige/Verberge JSON**
+.. code-block:: JSON
 
     {
         "id": 1,
