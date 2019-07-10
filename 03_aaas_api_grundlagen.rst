@@ -145,19 +145,21 @@ Eingebettete Relationen
 
 Wie Ihnen sicherlich schon aufgefallen ist, serialisiert unser System eingebettete Relationen über dereferenzierbare IRIs. Sie müssen dementsprechend zusätzliche HTTP-Requests absetzen um Details der entsprechenden Objekte zu erhalten. Aus Gründen der Leistungsfähigkeit ist es allerdings manchmal sinnvoller zusätzliche HTTP-Requests zu vermeiden und stattdessen den API-Server anzuweisen die Details der entsprechenden Relationen ergänzend zu serialisieren. Sie können dafür von uns implementierte Serialisierungsgruppen benutzen. Für Projekte, Repositorien, Services und deren Felder geben wir Ihnen hier schon einmal einen kleinen Überblick. Sie erfahren mehr auf den nächsten Seiten.
 
-+--------------+--------------------------------------------------+
-|  **Gruppe**  |                **Erklärung**                     |
-+--------------+--------------------------------------------------+
-| project      | Serialisiert ``project``-Attribute               |
-+--------------+--------------------------------------------------+
-| repository   | Serialisiert ``repository``-Attribute            |
-+--------------+--------------------------------------------------+
-| service      | Serialisiert ``service``-Attribute               |
-+--------------+--------------------------------------------------+
-| field        | Serialisiert ``field``-Attribute                 |
-+--------------+--------------------------------------------------+
-| option       | Serialisiert ``option``-Attribute (Feldoptionen) |
-+--------------+--------------------------------------------------+
++--------------+----------------------------------------------------+
+|  **Gruppe**  |                **Erklärung**                       |
++--------------+----------------------------------------------------+
+| project      | Serialisiert ``project``-Attribute                 |
++--------------+----------------------------------------------------+
+| repository   | Serialisiert ``repository``-Attribute              |
++--------------+----------------------------------------------------+
+| service      | Serialisiert ``service``-Attribute                 |
++--------------+----------------------------------------------------+
+| field        | Serialisiert ``field``-Attribute                   |
++--------------+----------------------------------------------------+
+| option       | Serialisiert ``option``-Attribute (Feldoptionen)   |
++--------------+----------------------------------------------------+
+| relation     | Serialisiert ``relation``-Attribute (Feldrelation) |
++--------------+----------------------------------------------------+
 
 ::
 
