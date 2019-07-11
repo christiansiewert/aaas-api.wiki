@@ -15,7 +15,7 @@ Sie senden einen HTTP-POST-Request an den entsprechenden Endpoint und schicken v
 
     curl -X POST "https://localhost/aaas/projects" -H HTTP_REQUEST_HEADER -d HTTP_REQUEST_BODY
 
-Für obiges Beispiel könnte Ihr HTTP-Request wie folgt aussehen::
+Für obiges Beispiel könnte Ihr HTTP-Request wie folgt aussehen:
 
 .. code-block:: JSON
 
@@ -24,7 +24,7 @@ Für obiges Beispiel könnte Ihr HTTP-Request wie folgt aussehen::
       "description": "This is my API project."
     }
 
-Wenn Sie keinen Beschreibungstext angeben möchten, können Sie ihn entweder auf ``null`` setzen oder Sie lassen das entsprechende Attribut weg::
+Wenn Sie keinen Beschreibungstext angeben möchten, können Sie ihn entweder auf ``null`` setzen oder Sie lassen das entsprechende Attribut weg:
 
 .. code-block:: JSON
 
@@ -39,7 +39,7 @@ Wenn Sie keinen Beschreibungstext angeben möchten, können Sie ihn entweder auf
       "name": "My API"
     }
 
-Der API-Server antwortet dann mit dem erstellten Datensatz::
+Der API-Server antwortet dann mit dem erstellten Datensatz:
 
 .. code-block:: JSON
 
