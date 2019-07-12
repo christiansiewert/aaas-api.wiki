@@ -6,8 +6,6 @@ Projekte
 
 Wenn Sie den Abschnitt *Einführung* gelesen haben, dann wissen Sie, dass Sie Ihre Datenmodelle in Form von Repositorien modularisieren können. Eine Anzahl an Repositorien widerum bildet Ihr API-Projekt ab. Mit *AaaS-API* können Sie mehrere API-Projekte anlegen. Dafür reicht derzeit ein *Name* und ein optionaler *Beschreibungstext*.
 
-.. Hint:: In allen folgenden Beispielen lassen wir den Header- und Request-Body-Parameter weg. In den Beispielen setzen wir voraus, dass Sie in allen HTTP-Requests den HTTP-Header ``Content-Type``  und ``Accept`` auf ``application/json`` setzen. Zur besseren Lesbarkeit fügen wir JSON-Code-Blöcke ein.
-
 Ein API-Projekt anlegen
 -----------------------
 
@@ -50,6 +48,8 @@ Der API-Server antwortet dann mit dem erstellten Datensatz:
         "repositories": [
         ]
     }
+
+.. Hint:: In allen folgenden Beispielen lassen wir den Header- und Request-Body-Parameter weg. In den Beispielen setzen wir voraus, dass Sie in allen HTTP-Requests den HTTP-Header ``Content-Type``  und ``Accept`` auf ``application/json`` setzen. Zur besseren Lesbarkeit fügen wir JSON-Code-Blöcke ein.
 
 Ein API-Projekt bearbeiten
 --------------------------
@@ -101,6 +101,53 @@ Wenn Sie eines Ihrer API-Projekte löschen, dann senden Sie einen HTTP-DELETE-Re
 
 Der API-Server antwortet dann mit dem HTTP-Statuscode 204, welcher anzeigt, dass die Operation erfolgreich ausgeführt wurde und ansonsten kein weiterer Inhalt gesendet wird.
 
+Serialiserungsgruppen
+---------------------
 
+Wenn Sie den Abschnitt *Eingebettete Ressourcen* im Kapitel *Grundlagen* gelesen haben, dann wissen Sie, dass Sie Serialisierungsgruppen benutzen können, um eingebettete Ressourcen zusätzlich vom API-Server serialisieren zu lassen. Sie können diese Gruppen auch zur Deserialisierung benutzen. So sind Sie nicht nur in der Lage eingebettete Ressourcen ohne zusätzliche HTTP-Requests abzufragen, sondern ebenso anzulegen oder zu bearbeiten. Im folgenden Beispiel legen wir ein Projekt und zusätzlich zwei Repositorien an::
 
+    curl -X POST "https://localhost/aaas/projects?groups[]=project&groups[]=repository" ...
+
+.. code-block:: JSON
+
+    {
+      "name": "My API with repositories",
+      "description": "This is my API project.",
+      "repositories" : [
+          {
+              "name" : "My blog",
+              "description" : "Repository for my blog"
+          },
+          {
+              "name" : "My online shop",
+              "description" : "Repository for my online shop"
+          }
+      ]
+    }
+
+Der API-Server antwortet dann mit dem HTTP-Statuscode 201 (Ressource angelegt) und gibt Ihnen die entsprechende Ressource zurück:
+
+.. code-block:: JSON
+
+    {
+        "id": 4,
+        "name": "My API with repositories",
+        "description": "This is my API project.",
+        "repositories": [
+            {
+                "id": 1,
+                "name": "My blog",
+                "description": "Repository for my blog",
+                "services": [
+                ]
+            },
+            {
+                "id": 2,
+                "name": "My online shop",
+                "description": "Repository for my online shop",
+                "services": [
+                ]
+            }
+        ]
+    }
 
