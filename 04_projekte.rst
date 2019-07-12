@@ -54,9 +54,9 @@ Der API-Server antwortet dann mit dem erstellten Datensatz:
 Ein API-Projekt bearbeiten
 --------------------------
 
-Wenn Sie ein vorhandes Projekt bearbeiten möchten, dann senden Sie einen HTTP-Put-Request an die entsprechende Resource und geben im HTTP-Request-Body an, welche Attribute Sie bearbeiten möchten::
+Wenn Sie ein vorhandes Projekt bearbeiten möchten, dann senden Sie einen HTTP-PUT-Request an die entsprechende Resource und geben im HTTP-Request-Body an, welche Attribute Sie bearbeiten möchten::
 
-    curl -X PUT "https://localhost/aaas/projects/1"
+    curl -X PUT "https://localhost/aaas/projects/1" ...
 
 .. code-block:: JSON
 
@@ -91,4 +91,16 @@ Es ist ausreichend, nur jene Objekt-Schlüssel zu senden, die Sie auch bearbeite
         "repositories": [
         ]
     }
+
+Ein API-Projekt löschen
+-----------------------
+
+Wenn Sie eines Ihrer API-Projekte löschen, dann senden Sie einen HTTP-DELETE-Request an die entsprechende Ressource::
+
+    curl -X DELETE "https://localhost/aaas/projects/1" ...
+
+Der API-Server antwortet dann mit dem HTTP-Statuscode 204, welcher anzeigt, dass die Operation erfolgreich ausgeführt wurde und ansonsten kein weiterer Inhalt gesendet wird.
+
+
+
 
