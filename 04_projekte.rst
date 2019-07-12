@@ -13,9 +13,9 @@ Ein API-Projekt anlegen
 
 Sie senden einen HTTP-POST-Request an den entsprechenden Endpoint und schicken valides JSON im HTTP-Request-Body::
 
-    curl -X POST "https://localhost/aaas/projects" -H HTTP_REQUEST_HEADER -d HTTP_REQUEST_BODY
+    curl -X POST "https://localhost/aaas/projects" -H CONTENT_TYPE_HEADER -H ACCEPT_HEADER -d HTTP_REQUEST_BODY
 
-Für obiges Beispiel könnte Ihr HTTP-Request wie folgt aussehen:
+Für obiges Beispiel könnte Ihr HTTP-Request-Body wie folgt aussehen:
 
 .. code-block:: JSON
 
@@ -44,9 +44,51 @@ Der API-Server antwortet dann mit dem erstellten Datensatz:
 .. code-block:: JSON
 
     {
-        "id": 12,
+        "id": 1,
         "name": "My API",
         "description": "This is my API project.",
         "repositories": [
         ]
     }
+
+Ein API-Projekt bearbeiten
+--------------------------
+
+Wenn Sie ein vorhandes Projekt bearbeiten möchten, dann senden Sie einen HTTP-Put-Request an die entsprechende Resource und geben im HTTP-Request-Body an, welche Attribute Sie bearbeiten möchten::
+
+    curl -X PUT "https://localhost/aaas/projects/1"
+
+.. code-block:: JSON
+
+    {
+      "name": "My edited API"
+    }
+
+.. code-block:: JSON
+
+    {
+        "id": 1,
+        "name": "My edited API",
+        "description": "This is my API project.",
+        "repositories": [
+        ]
+    }
+
+Es ist ausreichend, nur jene Objekt-Schlüssel zu senden, die Sie auch bearbeiten möchten:
+
+.. code-block:: JSON
+
+    {
+      "description": "This is my edited API project."
+    }
+
+.. code-block:: JSON
+
+    {
+        "id": 1,
+        "name": "My edited API",
+        "description": "This is my edited API project.",
+        "repositories": [
+        ]
+    }
+
