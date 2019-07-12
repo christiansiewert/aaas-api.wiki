@@ -101,8 +101,8 @@ Wenn Sie eines Ihrer API-Projekte löschen, dann senden Sie einen HTTP-DELETE-Re
 
 Der API-Server antwortet dann mit dem HTTP-Statuscode 204, welcher anzeigt, dass die Operation erfolgreich ausgeführt wurde und ansonsten kein weiterer Inhalt gesendet wird.
 
-Serialiserungsgruppen
----------------------
+Serialisierungsgruppen
+----------------------
 
 Wenn Sie den Abschnitt *Eingebettete Ressourcen* im Kapitel *Grundlagen* gelesen haben, dann wissen Sie, dass Sie Serialisierungsgruppen benutzen können, um eingebettete Ressourcen zusätzlich vom API-Server serialisieren zu lassen. Sie können diese Gruppen auch zur Deserialisierung benutzen. So sind Sie nicht nur in der Lage eingebettete Ressourcen ohne zusätzliche HTTP-Requests abzufragen, sondern ebenso anzulegen oder zu bearbeiten. Im folgenden Beispiel legen wir ein Projekt und zusätzlich zwei Repositorien an::
 
