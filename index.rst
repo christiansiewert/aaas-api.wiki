@@ -10,17 +10,22 @@ Willkommen zur Dokumentation von *AaaS-API*.
    :caption: Einleitung
    :maxdepth: 2
 
-   01_einfuehrung
-   02_installation
-   03_aaas_api_grundlagen
+   einfuehrung
+   installation
+   grundlagen
 
 .. toctree::
    :caption: API-Dokumentation
    :maxdepth: 2
 
-   04_projekte
-   05_repositorien
+   projekte
+   repositorien
+   services
+   felder
+   relationen
 
 .. toctree::
    :caption: Beispiele
    :maxdepth: 2
+
+   generisches_baumdiagramm
