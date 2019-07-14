@@ -104,7 +104,7 @@ Der API-Server antwortet dann mit dem HTTP-Statuscode 204, welcher anzeigt, dass
 Serialisierungsgruppen
 ----------------------
 
-Wenn Sie den Abschnitt *Eingebettete Ressourcen* im Kapitel *Grundlagen* gelesen haben, dann wissen Sie, dass Sie Serialisierungsgruppen benutzen können, um eingebettete Ressourcen zusätzlich vom API-Server serialisieren zu lassen. Sie können diese Gruppen auch zur Deserialisierung benutzen. So sind Sie nicht nur in der Lage eingebettete Ressourcen ohne zusätzliche HTTP-Requests abzufragen, sondern ebenso anzulegen oder zu bearbeiten. Im folgenden Beispiel legen wir ein Projekt und zusätzlich zwei Repositorien an::
+Wenn Sie den Abschnitt *Eingebettete Ressourcen* im Kapitel *Grundlagen* gelesen haben, dann wissen Sie, dass Sie Serialisierungsgruppen benutzen können um eingebettete Ressourcen zusätzlich vom API-Server serialisieren zu lassen. Sie können Serialisierungsgruppen auch zur Deserialisierung benutzen. So sind Sie nicht nur in der Lage, eingebettete Ressourcen ohne zusätzliche HTTP-Requests abzufragen, sondern ebenso anzulegen und auch zu bearbeiten. Im folgenden Beispiel legen wir ein Projekt und zusätzlich zwei Repositorien an::
 
     curl -X POST "https://localhost/aaas/projects?groups[]=project&groups[]=repository" ...
 
@@ -151,3 +151,4 @@ Der API-Server antwortet dann mit dem HTTP-Statuscode 201 (Ressource angelegt) u
         ]
     }
 
+Sie erfahren mehr zu Repositorien auf der nächsten Seite.

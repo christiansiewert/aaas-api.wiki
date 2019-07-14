@@ -6,7 +6,7 @@ Grundlagen
 
 Wenn Sie *AaaS-API* erfolgreich installiert haben, können Sie anfangen Ihre Projekte, Repositorien und Services anzulegen. Wenn Sie damit fertig sind, erstellt unsere Anwendung aus Ihren Projekten sowohl Datenbankschemata als auch entsprechende Programmierschnittstellen, die anschließend von Ihren API-Konsumenten benutzt werden können. Dabei sind eine Reihe von Besonderheiten zu beachten, die wir Ihnen im Folgenden näher bringen wollen.
 
-.. Hint:: Die Leistungsfähigkeit von *AaaS-API* im Entwicklungsmodus unterscheidet sich signifikant von der Leistungsfähigkeit im Produktivbetrieb. Während der Produktion sollten Sie ``APP_ENV`` in der `.env`_-Datei unbedingt auf ``prod`` setzen. Lesen Sie mehr dazu im Abschnitt *Deployment*.
+.. Hint:: Die Leistungsfähigkeit von *AaaS-API* im Entwicklungsmodus, insbesondere wenn der Applikationscache noch nicht generiert wurde oder aufgrund von Änderungen neu generiert werden muss, unterscheidet sich signifikant von der Leistungsfähigkeit im Produktivbetrieb. Während der Produktion sollten Sie ``APP_ENV`` in der `.env`_-Datei unbedingt auf ``prod`` setzen. Lesen Sie mehr dazu im Abschnitt *Deployment*.
 
 Endpunkt-Präfixe
 ----------------
