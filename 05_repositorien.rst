@@ -13,7 +13,7 @@ Um ein Repositorium anlegen zu können, senden Sie, wie oben bereits erwähnt, e
 
 .. Hint:: Serialisierungsgruppen für den Denormalisierungs-Kontext sind derzeit noch nicht implementiert.
 
-Wenn Sie das ``project``-Attribut weglassen, antwortet der API-Server mit einer entsprechenden Fehlermeldung::
+Wenn Sie das ``project``-Attribut weglassen, antwortet der API-Server mit einer entsprechenden Fehlermeldung:
 
 .. code-block:: JSON
 
@@ -41,7 +41,7 @@ Wir legen ein Repositorium über eine dereferenzierbare IRI an::
       "project" : "/aaas/projects/1"
     }
 
-Der API-Server antwortet mit dem angelegten Repositorium::
+Der API-Server antwortet mit dem angelegten Repositorium:
 
 .. code-block:: JSON
 
