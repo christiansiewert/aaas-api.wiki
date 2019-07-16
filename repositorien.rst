@@ -31,7 +31,7 @@ Wenn Sie das ``project``-Attribut weglassen, antwortet der API-Server mit einer 
 
 Wir legen ein Repositorium über eine dereferenzierbare IRI an::
 
-    curl -X POST "https://localhost/aaas/project_repositories" ...
+    curl -X POST "https://localhost/aaas/project/repositories" ...
 
 .. code-block:: JSON
 
@@ -59,7 +59,7 @@ Repositorien bearbeiten
 
 Beim Bearbeiten eines Repositoriums gehen Sie gleichermaßen vor, wie beim Bearbeiten eines API-Projekte. Es ändert sich lediglich der API-Endpunkt::
 
-    curl -X PUT "https://localhost/aaas/project_repositories/1" ...
+    curl -X PUT "https://localhost/aaas/project/repositories/1" ...
 
 .. code-block:: JSON
 
@@ -84,7 +84,7 @@ Repositorien anzeigen
 
 Um sich alle Repositorien anzeigen zu lassen, die einem API-Projekt zugeordnet sind, verwenden Sie einen entsprechenden Query-Parameter und übergeben den eineindeutigen Schlüssel des entsprechenden Projekts::
 
-    curl -X GET "https://localhost/aaas/project_repositories?project=2" ...
+    curl -X GET "https://localhost/aaas/project/repositories?project=2" ...
 
 .. code-block:: JSON
 

@@ -24,7 +24,7 @@ Wir separieren die von Ihnen entworfene und von uns erstellte API von unserem Sy
 HTTP-Clients
 ------------
 
-Um sich mit *AaaS-API* vertraut zu machen und Anfragen an die API-Endpunkte zu stellen, können Sie einen HTTP-Client Ihrer Wahl benutzen. Im Prinzip reicht dafür schon das Kommandozeilen-Programm `cURL`_. Wir empfehlen `Postman`_ oder die Chrome-Erweiterung `Restlet-Client`_. Wenn Sie *AaaS-API* innerhalb Ihrer Entwicklungsumgebung benutzen, sodass die Umgebungsvariable ``APP_ENV`` in der `.env`_-Datei auf ``dev`` gesetzt ist, dann können Sie auch `Swagger UI`_ benutzen. Rufen Sie dafür einfach https://localhost in Ihrem Browser auf.
+Um sich mit *AaaS-API* vertraut zu machen und Anfragen an die API-Endpunkte zu stellen, können Sie einen HTTP-Client Ihrer Wahl benutzen. Im Prinzip reicht dafür schon das Kommandozeilen-Programm `cURL`_. Wir empfehlen `Postman`_ oder die Chrome-Erweiterung `Restlet-Client`_. Wenn Sie *AaaS-API* innerhalb Ihrer Entwicklungsumgebung benutzen, sodass die Umgebungsvariable ``APP_ENV`` in der `.env`_-Datei auf ``dev`` gesetzt ist, dann können Sie auch `Swagger UI`_ benutzen. Rufen Sie dafür einfach https://localhost/aaas in Ihrem Browser auf.
 
 HTTP-Header
 -----------
@@ -70,15 +70,15 @@ Der API-Server gibt Ihnen dann die entsprechende Kollektion zurück:
         "name": "My Online Shop",
         "description": "My fance online shop which uses AaaS.",
         "repositories": [
-          "/aaas/project_repositories/1",
-          "/aaas/project_repositories/2"
+          "/aaas/project/repositories/1",
+          "/aaas/project/repositories/2"
         ]
       }
     ]
 
 Wenn Sie statt der Kollektion nur auf eine einzelne Ressource zugreifen möchten, dann müssen Sie noch einen eineindeutigen Schlüssel angeben, der für jede unserer und später auch Ihrer API-Ressourcen existiert::
 
-    curl -X GET "https://localhost/aaas/project_repositories/1" -H "accept: application/json"
+    curl -X GET "https://localhost/aaas/project/repositories/1" -H "accept: application/json"
 
 .. code-block:: JSON
 
@@ -87,14 +87,14 @@ Wenn Sie statt der Kollektion nur auf eine einzelne Ressource zugreifen möchten
       "name": "Blog",
       "description": "Blog repository holds services for our blog.",
       "services": [
-        "/aaas/repository_services/1",
-        "/aaas/repository_services/2",
-        "/aaas/repository_services/3"
+        "/aaas/repository/services/1",
+        "/aaas/repository/services/2",
+        "/aaas/repository/services/3"
       ]
     }
 ::
 
-    curl -X GET "https://localhost/aaas/repository_services/1" -H "accept: application/json"
+    curl -X GET "https://localhost/aaas/repository/services/1" -H "accept: application/json"
 
 .. code-block:: JSON
 
@@ -103,10 +103,10 @@ Wenn Sie statt der Kollektion nur auf eine einzelne Ressource zugreifen möchten
       "name": "Article",
       "description": "Articles for our blog repository.",
       "type": "list",
-      "repository": "/aaas/project_repositories/1",
+      "repository": "/aaas/project/repositories/1",
       "fields": [
-        "/aaas/service_fields/1",
-        "/aaas/service_fields/2"
+        "/aaas/service/fields/1",
+        "/aaas/service/fields/2"
       ]
     }
 ::

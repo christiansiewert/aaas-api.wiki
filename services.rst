@@ -28,7 +28,7 @@ Services anlegen
 
 Um einen Service anzulegen, senden Sie einen Namen und einen optionalen Beschreibungstext an den entsprechenden Endpunkt. Das dazugehörige Repositorium spezifizieren Sie über eine dereferenzierbare IRI. Außerdem können Sie noch den Servicetyp angeben. Wenn Sie das ``type``-Attribut weglassen, wird ein Service vom Typ ``list`` erzeugt::
 
-    curl -X POST "https://localhost/aaas/repository_services" ...
+    curl -X POST "https://localhost/aaas/repository/services" ...
 
 .. code-block:: JSON
 
@@ -36,7 +36,7 @@ Um einen Service anzulegen, senden Sie einen Namen und einen optionalen Beschrei
       "name": "Product",
       "description": "This holds our product list.",
       "type": "list",
-      "repository": "/aaas/project_repositories/1"
+      "repository": "/aaas/project/repositories/1"
     }
 
 Der API-Server antwortet gibt Ihnen den angelegten Service zurück.
@@ -48,7 +48,7 @@ Der API-Server antwortet gibt Ihnen den angelegten Service zurück.
         "name": "Product",
         "description": "This holds our product list.",
         "type": "list",
-        "repository": "/aaas/project_repositories/1",
+        "repository": "/aaas/project/repositories/1",
         "fields": [
         ]
     }
@@ -58,7 +58,7 @@ Services bearbeiten
 
 Beim Bearbeiten eines Services übergeben Sie in der URI den eineindeutigen Schlüssel und senden die entsprechenden Attribute, die Sie bearbeiten möchten::
 
-    curl -X PUT "https://localhost/aaas/repository_services/2" ...
+    curl -X PUT "https://localhost/aaas/repository/services/2" ...
 
 .. code-block:: JSON
 
@@ -73,7 +73,7 @@ Beim Bearbeiten eines Services übergeben Sie in der URI den eineindeutigen Schl
         "name": "Product",
         "description": "Updated description.",
         "type": "list",
-        "repository": "/aaas/project_repositories/1",
+        "repository": "/aaas/project/repositories/1",
         "fields": [
         ]
     }
@@ -83,7 +83,7 @@ Services anzeigen
 
 Beim Anzeigen aller Services, die einem bestimmten Repositorium zugeordnet sind, senden Sie einen HTTP-GET-Request an den betreffenden Endpunkt::
 
-    curl -X GET "https://localhost/aaas/repository_services?repository=1" ...
+    curl -X GET "https://localhost/aaas/repository/services?repository=1" ...
 
 .. code-block:: JSON
 
@@ -93,9 +93,9 @@ Beim Anzeigen aller Services, die einem bestimmten Repositorium zugeordnet sind,
             "name": "Pharaoh",
             "description": null,
             "type": "tree",
-            "repository": "/aaas/project_repositories/1",
+            "repository": "/aaas/project/repositories/1",
             "fields": [
-                "/aaas/service_fields/1"
+                "/aaas/service/fields/1"
             ]
         },
         {
@@ -103,7 +103,7 @@ Beim Anzeigen aller Services, die einem bestimmten Repositorium zugeordnet sind,
             "name": "Product",
             "description": "Updated description.",
             "type": "list",
-            "repository": "/aaas/project_repositories/1",
+            "repository": "/aaas/project/repositories/1",
             "fields": [
             ]
         }
@@ -114,7 +114,7 @@ Services löschen
 
 Sie senden einen HTTP-DELETE-Request::
 
-   curl -X DELETE "https://localhost/aaas/repository_services/2"
+   curl -X DELETE "https://localhost/aaas/repository/services/2"
 
 Der API-Server antwortet mit dem HTTP-Statuscode 204.
 
