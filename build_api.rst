@@ -1,5 +1,5 @@
 .. highlight:: sh
 
-*************
-API-Genierung
-*************
+***************
+API-Generierung
+***************
