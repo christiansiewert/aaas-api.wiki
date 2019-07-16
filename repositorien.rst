@@ -93,7 +93,7 @@ Um sich alle Repositorien anzeigen zu lassen, die einem API-Projekt zugeordnet s
             "id": 2,
             "name": "My blog",
             "description": "Repository for my blog",
-            "project": "/aaas/projects/2/build",
+            "project": "/aaas/projects/2",
             "services": [
             ]
         },
@@ -101,7 +101,7 @@ Um sich alle Repositorien anzeigen zu lassen, die einem API-Projekt zugeordnet s
             "id": 3,
             "name": "My online shop",
             "description": "Repository for my online shop",
-            "project": "/aaas/projects/2/build",
+            "project": "/aaas/projects/2",
             "services": [
             ]
         }
