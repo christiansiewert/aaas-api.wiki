@@ -23,6 +23,7 @@ Willkommen zur Dokumentation von *AaaS-API*.
    services
    felder
    relationen
+   build_api
 
 .. toctree::
    :caption: Beispiele

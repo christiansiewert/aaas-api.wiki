@@ -6,8 +6,8 @@ Projekte
 
 Wenn Sie den Abschnitt *Einführung* gelesen haben, dann wissen Sie, dass Sie Ihre Datenmodelle in Form von Repositorien modularisieren können. Eine Anzahl an Repositorien widerum bildet Ihr API-Projekt ab. Mit *AaaS-API* können Sie mehrere API-Projekte anlegen. Dafür reicht derzeit ein *Name* und ein optionaler *Beschreibungstext*.
 
-Ein API-Projekt anlegen
------------------------
+Projekte anlegen
+----------------
 
 Sie senden einen HTTP-POST-Request an den entsprechenden Endpoint und schicken valides JSON im HTTP-Request-Body::
 
@@ -51,8 +51,8 @@ Der API-Server antwortet dann mit dem erstellten Datensatz:
 
 .. Hint:: In allen folgenden Beispielen lassen wir den Header- und Request-Body-Parameter weg. In den Beispielen setzen wir voraus, dass Sie in allen HTTP-Requests den HTTP-Header ``Content-Type``  und ``Accept`` auf ``application/json`` setzen. Zur besseren Lesbarkeit fügen wir JSON-Code-Blöcke ein.
 
-Ein API-Projekt bearbeiten
---------------------------
+Projekte bearbeiten
+-------------------
 
 Wenn Sie ein vorhandes Projekt bearbeiten möchten, dann senden Sie einen HTTP-PUT-Request an die entsprechende Resource und geben im HTTP-Request-Body an, welche Attribute Sie bearbeiten möchten::
 
@@ -92,8 +92,8 @@ Es ist ausreichend, nur jene Objekt-Schlüssel zu senden, die Sie auch bearbeite
         ]
     }
 
-Ein API-Projekt löschen
------------------------
+Projekte löschen
+----------------
 
 Wenn Sie eines Ihrer API-Projekte löschen, dann senden Sie einen HTTP-DELETE-Request an die entsprechende Ressource::
 

@@ -6,8 +6,8 @@ Repositorien
 
 Wenn Sie das Kapitel *Projekte* gelesen haben, dann haben Sie eventuell schon eine gewisse Vorstellung davon, wie Sie Repositorien anlegen können. So, wie bei Projekten auch, reicht dafür derzeit ebenfalls lediglich ein *Name* und ein optionaler *Beschreibungstext*.
 
-Ein API-Repositorium anlegen
-----------------------------
+Repositorien anlegen
+--------------------
 
 Um ein Repositorium anlegen zu können, senden Sie, wie oben bereits erwähnt, einen Namen und einen optionalen Beschreibungstext. Sie müssen bei einem Repositorium zusätzlich das Projekt angeben, welches Sie dem Repositorium zuordnen möchten. Sie können dafür entweder eine dereferenzierbare IRI angeben oder Sie benutzen Serialisierungsgruppen und fügen das Projekt als eingebette Ressource hinzu.
 
@@ -54,8 +54,8 @@ Der API-Server antwortet mit dem angelegten Repositorium:
         ]
     }
 
-Ein API-Repositorium bearbeiten
--------------------------------
+Repositorien bearbeiten
+-----------------------
 
 Beim Bearbeiten eines Repositoriums gehen Sie gleichermaßen vor, wie beim Bearbeiten eines API-Projekte. Es ändert sich lediglich der API-Endpunkt::
 
@@ -79,8 +79,37 @@ Beim Bearbeiten eines Repositoriums gehen Sie gleichermaßen vor, wie beim Bearb
         ]
     }
 
-Ein API-Repositorium löschen
-----------------------------
+Repositorien anzeigen
+---------------------
+
+Um sich alle Repositorien anzeigen zu lassen, die einem API-Projekt zugeordnet sind, verwenden Sie einen entsprechenden Query-Parameter und übergeben den eineindeutigen Schlüssel des entsprechenden Projekts::
+
+    curl -X GET "https://localhost/aaas/project_repositories?project=2" ...
+
+.. code-block:: JSON
+
+    [
+        {
+            "id": 2,
+            "name": "My blog",
+            "description": "Repository for my blog",
+            "project": "/aaas/projects/2/build",
+            "services": [
+            ]
+        },
+        {
+            "id": 3,
+            "name": "My online shop",
+            "description": "Repository for my online shop",
+            "project": "/aaas/projects/2/build",
+            "services": [
+            ]
+        }
+    ]
+
+
+Repositorien löschen
+--------------------
 
 Sie senden einen HTTP-DELETE-Request an den entsprechenden API-Endpoint::
 
