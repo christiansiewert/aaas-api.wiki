@@ -113,6 +113,6 @@ Repositorien löschen
 
 Sie senden einen HTTP-DELETE-Request an den entsprechenden API-Endpoint::
 
-    curl -X DELETE "https://localhost/aaas/project_repositories/1" ...
+    curl -X DELETE "https://localhost/aaas/project/repositories/1" ...
 
 Das Repositorium wird gelöscht, wenn es sich in Ihrer Datenbank befindet.
