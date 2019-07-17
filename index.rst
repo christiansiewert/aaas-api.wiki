@@ -22,7 +22,8 @@ Willkommen zur Dokumentation von *AaaS-API*.
    repositorien
    services
    felder
-   relationen
+   feldrelationen
+   feldoptionen
    build_api
 
 .. toctree::
