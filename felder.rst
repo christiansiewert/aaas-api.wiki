@@ -96,7 +96,7 @@ Der Server gibt Ihnen das angelegte Feld zurück:
         "relation": null
     }
 
- ::
+::
 
     curl -X POST "https://localhost/aaas/service/fields" ...
 
@@ -130,7 +130,7 @@ Der Server gibt Ihnen das angelegte Feld zurück:
         "relation": null
     }
 
- ::
+::
 
     curl -X POST "https://localhost/aaas/service/fields" ...
 
