@@ -4,7 +4,7 @@
 Feldoptionen
 ************
 
-Sie können Ihren Feldern eine bestimmte Anzahl an Optionen zuordnen. Diese Optionen werden beim Generieren Ihrer Datenbanktabellen den entsprechenden Spalten zugeordnet. Wir implementieren derzeit folgende Optionen:
+Sie können Ihren Feldern eine bestimmte Anzahl an Optionen zuordnen. Diese Optionen werden beim Generieren Ihrer Datenbanktabellen den entsprechenden Spalten zugewiesen. Wir implementieren derzeit folgende Optionen:
 
 +--------------+----------------------------------------------------+
 | **Option**   | **Beschreibung**                                   |
