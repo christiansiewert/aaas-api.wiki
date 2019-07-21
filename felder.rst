@@ -36,7 +36,7 @@ Datentypen
 HTTP-Request-Body
 -----------------
 
-Es reicht aus den Namen und Typ des entsprechenden Datenattributes zu spezifizieren, wenn Sie ein Feld anlegen möchten. Je nachdem, welchen Datentyp Sie benutzen möchten, müssen Sie noch weitere Daten im HTTP-Request-Body mitschicken.
+Es reicht aus den Namen und Typ des entsprechenden Datenattributes zu spezifizieren, wenn Sie ein Feld anlegen wollen. Je nachdem welchen Datentyp Sie benutzen möchten, müssen Sie noch weitere Daten im HTTP-Request-Body mitschicken.
 
 +-------------------+---------------------------------------------------+--------------+
 | **Schlüssel**     | **Beschreibung**                                  | **Optional** |
