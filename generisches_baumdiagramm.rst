@@ -129,9 +129,9 @@ Sie können die API benutzen, um Ihre Baumstruktur zu befüllen::
       "birthdate" : "2002-05-08"
     }
 
-Der API-Server antwortet dann mit der erstellten Ressource::
+Der API-Server antwortet dann mit der erstellten Ressource:
 
-    code-block:: JSON
+.. code-block:: JSON
 
     {
         "id": 1,
