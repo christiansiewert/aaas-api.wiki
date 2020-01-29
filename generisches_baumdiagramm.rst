@@ -114,3 +114,66 @@ Wir erstellen nun aus dem angelegten Projekt eine PHP-API, migrieren die Datenba
 Die von AaaS-API erstellte PHP-API können wir dann sofort nutzen.
 
 .. image:: images/family.png
+
+Anlegen von Knoten
+------------------
+
+Sie können die API benutzen, um Ihre Baumstruktur zu befüllen::
+
+.. curl -X POST "https://localhost/api/examples/families"
+
+.. code-block:: JSON
+
+    {
+      "name" : "Leon Huber",
+      "birthdate" : "2002-05-08"
+    }
+
+Der API-Server antwortet dann mit der erstellten Ressource::
+
+.. code-block:: JSON
+
+    {
+        "id": 1,
+        "parent": null,
+        "children": [
+        ],
+        "name": "Leon Huber",
+        "birthdate": "2002-05-08T00:00:00+02:00"
+    }
+
+Sie können dann Vorfahren von ``Leon Huber`` anlegen::
+
+.. curl -X POST "https://localhost/api/examples/families"
+
+.. code-block:: JSON
+
+    {
+      "name" : "Sara Huber",
+      "birthdate" : "1987-04-15",
+      "parent" : "/api/examples/families/1"
+    }
+
+    {
+      "name" : "Erik Huber",
+      "birthdate" : "1982-09-14",
+      "parent" : "/api/examples/families/1"
+    }
+
+Wir erstellen noch die Eltern von ``Sara Huber``::
+
+.. curl -X POST "https://localhost/api/examples/families"
+
+.. code-block:: JSON
+
+    {
+      "name" : "Michelle Huber",
+      "birthdate" : "1957-01-10",
+      "parent" : "/api/examples/families/2"
+    }
+
+    {
+      "name" : "Marcel Huber",
+      "birthdate" : "1960-03-17",
+      "parent" : "/api/examples/families/2"
+    }
