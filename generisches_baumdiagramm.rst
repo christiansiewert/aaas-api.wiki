@@ -177,3 +177,128 @@ Wir erstellen noch die Eltern von ``Sara Huber``::
       "birthdate" : "1960-03-17",
       "parent" : "/api/examples/families/2"
     }
+
+Holen von Knoten
+----------------
+
+Sie können in gewohnter Weise die angelegten Ressourcen vom API-Server beziehen::
+
+    curl -X GET "https://localhost/api/examples/families"
+
+.. code-block:: JSON
+
+    [
+        {
+            "id": 1,
+            "parent": null,
+            "children": [
+                "/api/examples/families/2",
+                "/api/examples/families/3"
+            ],
+            "name": "Leon Huber",
+            "birthdate": "2002-05-08T00:00:00+02:00"
+        },
+        {
+            "id": 2,
+            "parent": "/api/examples/families/1",
+            "children": [
+                "/api/examples/families/4",
+                "/api/examples/families/5"
+            ],
+            "name": "Sara Huber",
+            "birthdate": "1987-04-15T00:00:00+02:00"
+        },
+        {
+            "id": 3,
+            "parent": "/api/examples/families/1",
+            "children": [
+            ],
+            "name": "Erik Huber",
+            "birthdate": "1982-09-14T00:00:00+02:00"
+        },
+        {
+            "id": 4,
+            "parent": "/api/examples/families/2",
+            "children": [
+            ],
+            "name": "Michelle Huber",
+            "birthdate": "1957-01-10T00:00:00+01:00"
+        },
+        {
+            "id": 5,
+            "parent": "/api/examples/families/2",
+            "children": [
+            ],
+            "name": "Marcel Huber",
+            "birthdate": "1960-03-17T00:00:00+01:00"
+        }
+    ]
+
+Wenn Sie nur ein Element beziehen möchten, dann spezifizieren Sie bitte noch den eineindeutigen Schlüssel der entsprechenden Ressource::
+
+    curl -X GET "https://localhost/api/examples/families/1"
+
+.. code-block:: JSON
+
+    {
+        "id": 1,
+        "parent": null,
+        "children": [
+            "/api/examples/families/2",
+            "/api/examples/families/3"
+        ],
+        "name": "Leon Huber",
+        "birthdate": "2002-05-08T00:00:00+02:00"
+    }
+
+Wenn Sie sich die Vorfahren des entsprechenden Knotens anzeigen lassen möchten, dann hängen Sie bitte noch das Schlüsselwort ``childrens`` an die URI an::
+
+    curl -X GET "https://localhost/api/examples/families/1/childrens"
+
+.. code-block:: JSON
+
+    [
+        {
+            "id": 2,
+            "parent": "/api/examples/families/1",
+            "children": [
+                "/api/examples/families/4",
+                "/api/examples/families/5"
+            ],
+            "name": "Sara Huber",
+            "birthdate": "1987-04-15T00:00:00+02:00"
+        },
+        {
+            "id": 3,
+            "parent": "/api/examples/families/1",
+            "children": [
+            ],
+            "name": "Erik Huber",
+            "birthdate": "1982-09-14T00:00:00+02:00"
+        }
+    ]
+
+Sie können sich auf diese Art durch Ihre Baumstruktur hangeln::
+
+    curl -X GET "https://localhost/api/examples/families/2/childrens"
+
+.. code-block:: JSON
+
+    [
+        {
+            "id": 4,
+            "parent": "/api/examples/families/2",
+            "children": [
+            ],
+            "name": "Michelle Huber",
+            "birthdate": "1957-01-10T00:00:00+01:00"
+        },
+        {
+            "id": 5,
+            "parent": "/api/examples/families/2",
+            "children": [
+            ],
+            "name": "Marcel Huber",
+            "birthdate": "1960-03-17T00:00:00+01:00"
+        }
+    ]
