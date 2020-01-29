@@ -120,7 +120,7 @@ Anlegen von Knoten
 
 Sie können die API benutzen, um Ihre Baumstruktur zu befüllen::
 
-.. curl -X POST "https://localhost/api/examples/families"
+    curl -X POST "https://localhost/api/examples/families"
 
 .. code-block:: JSON
 
@@ -131,7 +131,7 @@ Sie können die API benutzen, um Ihre Baumstruktur zu befüllen::
 
 Der API-Server antwortet dann mit der erstellten Ressource::
 
-.. code-block:: JSON
+    code-block:: JSON
 
     {
         "id": 1,
@@ -144,7 +144,7 @@ Der API-Server antwortet dann mit der erstellten Ressource::
 
 Sie können dann Vorfahren von ``Leon Huber`` anlegen::
 
-.. curl -X POST "https://localhost/api/examples/families"
+    curl -X POST "https://localhost/api/examples/families"
 
 .. code-block:: JSON
 
@@ -162,7 +162,7 @@ Sie können dann Vorfahren von ``Leon Huber`` anlegen::
 
 Wir erstellen noch die Eltern von ``Sara Huber``::
 
-.. curl -X POST "https://localhost/api/examples/families"
+    curl -X POST "https://localhost/api/examples/families"
 
 .. code-block:: JSON
 
