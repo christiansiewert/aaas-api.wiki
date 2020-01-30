@@ -251,7 +251,7 @@ Wenn Sie nur ein Element beziehen möchten, dann spezifizieren Sie bitte noch de
         "birthdate": "2002-05-08T00:00:00+02:00"
     }
 
-Wenn Sie sich die Vorfahren des entsprechenden Knotens anzeigen lassen möchten, dann hängen Sie bitte noch das Schlüsselwort ``childrens`` an die URI an::
+Wenn Sie sich die Vorfahren des entsprechenden Knotens anzeigen lassen möchten, dann hängen Sie bitte noch das Schlüsselwort ``childrens`` an die URI an. Sie können sich auf diese Art durch Ihre Baumstruktur hangeln::
 
     curl -X GET "https://localhost/api/examples/families/1/childrens"
 
@@ -278,7 +278,7 @@ Wenn Sie sich die Vorfahren des entsprechenden Knotens anzeigen lassen möchten,
         }
     ]
 
-Sie können sich auf diese Art durch Ihre Baumstruktur hangeln::
+::
 
     curl -X GET "https://localhost/api/examples/families/2/childrens"
 
