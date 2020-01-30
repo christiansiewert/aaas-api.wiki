@@ -11,7 +11,7 @@ Sie müssen dafür lediglich einen Service vom Typ ``tree`` erzeugen. Die von Aa
 Tree-Service anlegen
 --------------------
 
-Wir erzeugen ein Projekt samt Repositorium und einen Service vom Typ ``tree``::
+Sie erzeugen ein Projekt samt Repositorium und einen Service vom Typ ``tree``::
 
     curl -X POST "https://localhost/aaas/projects?groups[]=project&groups[]=repository&groups[]=service&groups[]=field" ...
 
@@ -105,20 +105,20 @@ Der API-Server antwortet mit dem HTTP-Statuscode 201 und der eben gerade erzeugt
 Migration des Systems
 ---------------------
 
-Wir erstellen nun aus dem angelegten Projekt eine PHP-API, migrieren die Datenbank und leeren den Applikationscache unserer Anwendung::
+Sie erstellen nun aus dem angelegten Projekt eine PHP-API, migrieren die Datenbank und leeren den Applikationscache Ihrer Anwendung::
 
     curl -X GET "https://localhost/aaas/projects/1/build"
     curl -X GET "https://localhost/aaas/system/migrate"
     curl -X GET "https://localhost/aaas/system/clear-cache"
 
-Die von AaaS-API erstellte PHP-API können wir dann sofort nutzen.
+Die von *AaaS-API* generierte PHP-API können Sie dann sofort nutzen.
 
 .. image:: images/family.png
 
 Anlegen von Knoten
 ------------------
 
-Sie können die API benutzen, um Ihre Baumstruktur zu befüllen::
+Sie können die erstellte PHP-API benutzen, um Ihre Baumstruktur zu befüllen::
 
     curl -X POST "https://localhost/api/examples/families"
 
@@ -160,7 +160,7 @@ Sie können dann Vorfahren von ``Leon Huber`` anlegen::
       "parent" : "/api/examples/families/1"
     }
 
-Wir erstellen noch die Eltern von ``Sara Huber``::
+Sie erstellen noch die Eltern von ``Sara Huber``::
 
     curl -X POST "https://localhost/api/examples/families"
 
