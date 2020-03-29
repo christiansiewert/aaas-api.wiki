@@ -26,7 +26,7 @@ Installationsanleitung
 
 Falls Sie *Git* installiert haben, klonen Sie bitte das Projekt in einen Ordner Ihrer Wahl. Als Alternative dazu können Sie auch eine `aktuelle Version`_ komprimiert herunterladen und entpacken::
 
-    $ git clone git@github.com:siewert87/aaas-api.git <DIRECTORY>
+    $ git clone git@github.com:christiansiewert/aaas-api.git <DIRECTORY>
     $ cd <DIRECTORY>
 
 .. Hint:: Wenn Sie, wie von uns empfohlen, *Docker Compose* benutzen, dann müssen Sie jetzt ``docker-compose up`` ausführen, um die einzelnen Dienste, wie den Anwendungsserver oder den Webserver, zu starten. Außerdem müssen Sie allen folgenden Kommandos ``docker-compose exec php`` voranstellen, um das Kommando auf dem entsprechenden *PHP-Container* Ihrer Docker-Umgebung auszuführen. Sie können als Alternative dazu auch ``docker-compose exec php /bin/bash`` ausführen, um eine *Linux-Shell* auf dem *PHP-Container* zu starten.
@@ -50,20 +50,20 @@ Sie finden innerhalb der ``.env``-Datei außerdem noch die Umgebungsvariablen ``
 
 Sie haben *AaaS-API* damit erfolgreich installiert und können unsere Anwendung nun benutzen.
 
-.. _README.md: https://github.com/siewert87/aaas-api/blob/master/README.md
+.. _README.md: https://github.com/christiansiewert/aaas-api/blob/master/README.md
 .. _Docker Compose: https://docs.docker.com/compose/
 .. _Docker: https://www.docker.com/
 .. _Vagrant: https://www.vagrantup.com/
 .. _Portainer: https://www.portainer.io/
 .. _Rancher: https://rancher.com/
-.. _aktuelle Version: https://github.com/siewert87/aaas-api/releases
+.. _aktuelle Version: https://github.com/christiansiewert/aaas-api/releases
 .. _PHP: https://php.net/
 .. _Composer: https://getcomposer.org/
 .. _nginx: https://www.nginx.com/
-.. _Konfigurationsdatei: https://github.com/siewert87/aaas-api/blob/master/config/docker/etc/nginx/vhost.common.d/100-app.conf
+.. _Konfigurationsdatei: https://github.com/christiansiewert/aaas-api/blob/master/config/docker/etc/nginx/vhost.common.d/100-app.conf
 .. _MariaDB: https://mariadb.org/
 .. _MySQL: https://www.mysql.com/
 .. _Redis: https://redis.io/
 .. _Git: https://git-scm.com/
 .. _OpenSSL: https://www.openssl.org/
-.. _.env: https://github.com/siewert87/aaas-api/blob/master/.env#L47
+.. _.env: https://github.com/christiansiewert/aaas-api/blob/master/.env#L47

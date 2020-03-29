@@ -520,5 +520,5 @@ Beispiel
 .. _cURL: https://curl.haxx.se/
 .. _Restlet-Client: https://restlet.com/modules/client
 .. _Postman: https://www.getpostman.com/
-.. _.env: https://github.com/siewert87/aaas-api/blob/master/.env#L29
+.. _.env: https://github.com/christiansiewert/aaas-api/blob/master/.env#L29
 .. _Swagger UI: https://swagger.io/tools/swagger-ui/
