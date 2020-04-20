@@ -11,7 +11,7 @@ Wir stellen Ihnen Konfigurationsdateien für `Docker Compose`_ zur Verfügung, m
 Anforderungen
 -------------
 
-- Anwendungsserver: `PHP`_ in der Version >= 7.1.3.
+- Anwendungsserver: `PHP`_ in der Version >= 7.2.5.
 - Webserver: Wir empfehlen `nginx`_ und liefern eine `Konfigurationsdatei`_ für PHP-FPM.
 - Datenbankserver: Wir empfehlen `MariaDB`_ in der Version >= 10.2.7. Sie können auch `MySQL`_ in der Version >= 5.7.8 benutzen.
 - Cacheserver: `Redis`_.
