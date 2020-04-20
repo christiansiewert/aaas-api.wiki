@@ -66,4 +66,4 @@ Sie haben *AaaS-API* damit erfolgreich installiert und können unsere Anwendung 
 .. _Redis: https://redis.io/
 .. _Git: https://git-scm.com/
 .. _OpenSSL: https://www.openssl.org/
-.. _.env: https://github.com/christiansiewert/aaas-api/blob/master/.env#L47
+.. _.env: https://github.com/christiansiewert/aaas-api/blob/master/.env#L41
