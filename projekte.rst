@@ -101,12 +101,24 @@ Wenn Sie eines Ihrer API-Projekte löschen, dann senden Sie einen HTTP-DELETE-Re
 
 Der API-Server antwortet dann mit dem HTTP-Statuscode 204, welcher anzeigt, dass die Operation erfolgreich ausgeführt wurde und ansonsten kein weiterer Inhalt gesendet wird.
 
+.. Hint:: Löschoperationen wirken generell kaskadierend. Wenn Sie also ein Projekt löschen, dann werden zugehörige Repositorien und Services ebenfalls gelöscht.
+
 Serialisierungsgruppen
 ----------------------
 
-Wenn Sie den Abschnitt *Eingebettete Ressourcen* im Kapitel *Grundlagen* gelesen haben, dann wissen Sie, dass Sie Serialisierungsgruppen benutzen können um eingebettete Ressourcen zusätzlich vom API-Server serialisieren zu lassen. Sie können Serialisierungsgruppen auch zur Deserialisierung benutzen. So sind Sie nicht nur in der Lage, eingebettete Ressourcen ohne zusätzliche HTTP-Requests abzufragen, sondern ebenso anzulegen und auch zu bearbeiten. Im folgenden Beispiel legen wir ein Projekt und zusätzlich zwei Repositorien an::
+Wenn Sie den Abschnitt *Eingebettete Ressourcen* im Kapitel *Grundlagen* gelesen haben, dann wissen Sie, dass Sie Serialisierungsgruppen benutzen können um eingebettete Ressourcen zusätzlich vom API-Server serialisieren zu lassen:
 
-    curl -X POST "https://localhost/aaas/projects?groups[]=project&groups[]=repository" ...
++--------------+------------------------------------------------------+
+|  **Gruppe**  |                **Definition**                        |
++--------------+------------------------------------------------------+
+| repository   | Serialisiert/Deserialisiert ``repository``-Attribute |
++--------------+------------------------------------------------------+
+| service      | Serialisiert/Deserialisiert ``service``-Attribute    |
++--------------+------------------------------------------------------+
+
+Sie können Serialisierungsgruppen auch zur Deserialisierung benutzen. So sind Sie nicht nur in der Lage, eingebettete Ressourcen ohne zusätzliche HTTP-Requests abzufragen, sondern ebenso anzulegen und auch zu bearbeiten. Im folgenden Beispiel legen wir ein Projekt und zusätzlich zwei Repositorien an::
+
+    curl -X POST "https://localhost/aaas/projects?groups[]=repository" ...
 
 .. code-block:: JSON
 
