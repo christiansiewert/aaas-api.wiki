@@ -123,17 +123,17 @@ Sie können Serialisierungsgruppen auch zur Deserialisierung benutzen. So sind S
 .. code-block:: JSON
 
     {
-      "name": "My API with repositories",
-      "description": "This is my API project.",
+      "name": "Web Application",
+      "description": "This is my Web Application.",
       "repositories" : [
-          {
-              "name" : "My blog",
-              "description" : "Repository for my blog"
-          },
-          {
-              "name" : "My online shop",
-              "description" : "Repository for my online shop"
-          }
+        {
+          "name": "Blog",
+          "description": "Blog repository."
+        },
+        {
+          "name": "Shop",
+          "description": "Shop repository"
+        }
       ]
     }
 
@@ -142,25 +142,89 @@ Der API-Server antwortet dann mit dem HTTP-Statuscode 201 (Ressource angelegt) u
 .. code-block:: JSON
 
     {
-        "id": 4,
-        "name": "My API with repositories",
-        "description": "This is my API project.",
+        "id": 1,
+        "name": "Web Application",
+        "description": "This is my Web Application.",
         "repositories": [
             {
                 "id": 1,
-                "name": "My blog",
-                "description": "Repository for my blog",
+                "name": "Blog",
+                "description": "Blog repository.",
+                "project": "/aaas/projects/1",
                 "services": [
                 ]
             },
             {
                 "id": 2,
-                "name": "My online shop",
-                "description": "Repository for my online shop",
+                "name": "Shop",
+                "description": "Shop repository",
+                "project": "/aaas/projects/1",
                 "services": [
                 ]
             }
         ]
     }
 
-Sie erfahren mehr zu Repositorien auf der nächsten Seite.
+Analog dazu können Sie auch gleich Services mit anlegen::
+
+    curl -X POST "https://localhost/aaas/projects?groups[]=repository&groups[]=service" ...
+
+.. code-block:: JSON
+
+    {
+      "name": "Web Application",
+      "description": "This is my Web Application.",
+      "repositories" : [
+        {
+          "name": "Blog",
+          "description": "Blog repository.",
+          "services": [
+            {
+              "name": "Post",
+              "description": "Service holds blog articles."
+            }
+          ]
+        },
+        {
+          "name": "Shop",
+          "description": "Shop repository"
+        }
+      ]
+    }
+
+.. code-block:: JSON
+
+    {
+        "id": 3,
+        "name": "Web Application",
+        "description": "This is my Web Application.",
+        "repositories": [
+            {
+                "id": 9,
+                "name": "Blog",
+                "description": "Blog repository.",
+                "project": "/aaas/projects/3",
+                "services": [
+                    {
+                        "id": 2,
+                        "name": "Post",
+                        "description": "Service holds blog articles.",
+                        "type": "list",
+                        "repository": "/aaas/project/repositories/9",
+                        "fields": [
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": 10,
+                "name": "Shop",
+                "description": "Shop repository",
+                "project": "/aaas/projects/3",
+                "services": [
+                ]
+            }
+        ]
+    }
+
+Sie erfahren mehr zu Repositorien und Services auf den nächsten Seiten.
