@@ -118,4 +118,72 @@ Sie senden einen HTTP-DELETE-Request::
 
 Der API-Server antwortet mit dem HTTP-Statuscode 204.
 
+Serialisierungsgruppen
+----------------------
+
+Sie finden im folgenden eine Übersicht der verwendeten Serialisierungsgruppen von Services:
+
++--------------+------------------------------------------------------+
+|  **Gruppe**  |                **Definition**                        |
++--------------+------------------------------------------------------+
+| project      | Serialisiert/Deserialisiert ``project``-Attribute    |
++--------------+------------------------------------------------------+
+| repository   | Serialisiert/Deserialisiert ``repository``-Attribute |
++--------------+------------------------------------------------------+
+
+Serialisierung von ``repository``-Attributen::
+
+        curl -X GET "https://localhost/aaas/repository/services/1?groups[]=repository" ...
+
+.. code-block:: JSON
+
+    {
+        "id": 2,
+        "name": "Product",
+        "description": "This holds our product list.",
+        "type": "list",
+        "repository": {
+            "id": 1,
+            "name": "Blog",
+            "description": "Blog repository.",
+            "project": "/aaas/projects/1",
+            "services": [
+                "/aaas/repository/services/2"
+            ]
+        },
+        "fields": [
+        ]
+    }
+
+Serialisierung von ``repository``- und ``project``-Attributen::
+
+    curl -X GET "https://localhost/aaas/repository/services/1?groups[]=repository&groups[]=project" ...
+
+.. code-block:: JSON
+
+    {
+        "id": 2,
+        "name": "Product",
+        "description": "This holds our product list.",
+        "type": "list",
+        "repository": {
+            "id": 1,
+            "name": "Blog",
+            "description": "Blog repository.",
+            "project": {
+                "id": 1,
+                "name": "Web Application",
+                "description": "This is my Web Application.",
+                "repositories": [
+                    "/aaas/project/repositories/1"
+                ]
+            },
+            "services": [
+                "/aaas/repository/services/2"
+            ]
+        },
+        "fields": [
+        ]
+    }
+
 .. _Nested Sets: https://de.wikipedia.org/wiki/Nested_Sets
