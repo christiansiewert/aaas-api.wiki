@@ -243,6 +243,15 @@ Sie können sich alle Felder anzeigen lassen, die einem bestimmten Service zugeo
         }
     ]
 
+Felder löschen
+--------------
+
+Sie senden einen HTTP-DELETE-Request an den entsprechenden Endpunkt::
+
+    curl -X DELETE "https://localhost/aaas/service/fields/18"
+
+Wenn das Feld gelöscht wurde, antwortet der API-Server mit dem HTTP-Statuscode 204.
+
 Serialisierungsgruppen
 ----------------------
 
@@ -364,12 +373,3 @@ Anlegen von Feldern samt Validierungsbeschränkungen::
     }
 
 Sie erfahren mehr zu Validierungsbeschränkungen auf den nächsten Seiten.
-
-Felder löschen
---------------
-
-Sie senden einen HTTP-DELETE-Request an den entsprechenden Endpunkt::
-
-    curl -X DELETE "https://localhost/aaas/service/fields/18"
-
-Wenn das Feld gelöscht wurde, antwortet der API-Server mit dem HTTP-Statuscode 204.
