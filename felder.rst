@@ -79,7 +79,7 @@ Der Server gibt Ihnen das angelegte Feld zurück:
 .. code-block:: JSON
 
     {
-        "id": 15,
+        "id": 1,
         "name": "color",
         "description": null,
         "dataType": "string",
@@ -113,7 +113,7 @@ Der Server gibt Ihnen das angelegte Feld zurück:
 .. code-block:: JSON
 
     {
-        "id": 17,
+        "id": 2,
         "name": "price",
         "description": null,
         "dataType": "decimal",
@@ -141,13 +141,13 @@ Der Server gibt Ihnen das angelegte Feld zurück:
       "dataType" : "string",
       "length" : 255,
       "isUnique" : true,
-      "service" : "/aaas/repository/services/1"
+      "service" : "/aaas/repository/services/2"
     }
 
 .. code-block:: JSON
 
     {
-        "id": 18,
+        "id": 3,
         "name": "email",
         "description": null,
         "dataType": "string",
@@ -156,7 +156,7 @@ Der Server gibt Ihnen das angelegte Feld zurück:
         "length": 255,
         "isUnique": true,
         "isNullable": false,
-        "service": "/aaas/repository/services/1",
+        "service": "/aaas/repository/services/2",
         "options": [
         ],
         "constraints": [
@@ -169,7 +169,7 @@ Felder bearbeiten
 
 Sie senden die Schlüssel, die Sie bearbeiten möchten an den entsprechenden Endpunkt::
 
-   curl -X PUT "https://localhost/aaas/service/fields/18" ...
+   curl -X PUT "https://localhost/aaas/service/fields/3" ...
 
 .. code-block:: JSON
 
@@ -180,7 +180,7 @@ Sie senden die Schlüssel, die Sie bearbeiten möchten an den entsprechenden End
 .. code-block:: JSON
 
     {
-        "id": 18,
+        "id": 3,
         "name": "email",
         "description": null,
         "dataType": "string",
@@ -196,6 +196,174 @@ Sie senden die Schlüssel, die Sie bearbeiten möchten an den entsprechenden End
         ],
         "relation": null
     }
+
+Felder anzeigen
+---------------
+
+Sie können sich alle Felder anzeigen lassen, die einem bestimmten Service zugeordnet sind, indem Sie einen entsprechenden HTTP-Query-Parameter verwenden::
+
+    curl -X GET "https://localhost/aaas/service/fields?service=1" ...
+
+.. code-block:: JSON
+
+    [
+        {
+            "id": 1,
+            "name": "color",
+            "description": null,
+            "dataType": "string",
+            "length": 30,
+            "dataTypePrecision": null,
+            "dataTypeScale": null,
+            "isUnique": false,
+            "isNullable": false,
+            "service": "/aaas/repository/services/1",
+            "fieldOptions": [
+            ],
+            "constraints": [
+            ],
+            "relation": null
+        },
+        {
+            "id": 2,
+            "name": "price",
+            "description": null,
+            "dataType": "decimal",
+            "length": null,
+            "dataTypePrecision": 10,
+            "dataTypeScale": 2,
+            "isUnique": false,
+            "isNullable": false,
+            "service": "/aaas/repository/services/1",
+            "fieldOptions": [
+            ],
+            "constraints": [
+            ],
+            "relation": null
+        }
+    ]
+
+Serialisierungsgruppen
+----------------------
+
+Sie finden im Folgenden eine Übersicht der verwendeten Serialisierungsgruppen von Feldern:
+
++------------------+------------------------------------------------------------+
+|  **Gruppe**      |                **Definition**                              |
++------------------+------------------------------------------------------------+
+| relation         | Serialisiert/Deserialisiert ``relation``-Attribute         |
++------------------+------------------------------------------------------------+
+| constraint       | Serialisiert/Deserialisiert ``constraint``-Attribute       |
++------------------+------------------------------------------------------------+
+| constraintOption | Serialisiert/Deserialisiert ``constraintOption``-Attribute |
++------------------+------------------------------------------------------------+
+| fieldOption      | Serialisiert/Deserialisiert ``fieldOption``-Attribute      |
++------------------+------------------------------------------------------------+
+
+So können Sie beispielsweise Felder und FeldOptionen in einem Schritt anlegen. Beim Generieren Ihrer Datenbankstruktur, werden Feldoptionen an die unter Ihrer Applikation befindliche Datenbank weitergereicht::
+
+    curl -X POST "https://localhost/aaas/service/fields?groups[]=fieldOption" ...
+
+.. code-block:: JSON
+
+    {
+      "name" : "sku",
+      "dataType" : "string",
+      "length" : "14"
+      "service" : "/aaas/repository/services/1",
+      "fieldOptions": [
+        {
+          "name" : "default",
+          "value" : "PRD-123456789"
+        }
+      ]
+    }
+
+.. code-block:: JSON
+
+    {
+        "id": 7,
+        "name": "sku",
+        "description": null,
+        "dataType": "integer",
+        "length": null,
+        "dataTypePrecision": null,
+        "dataTypeScale": null,
+        "isUnique": false,
+        "isNullable": false,
+        "service": "/aaas/repository/services/1",
+        "fieldOptions": [
+            {
+                "id": 2,
+                "name": "default",
+                "value": "PRD-123456789",
+                "field": "/aaas/service/fields/7"
+            }
+        ],
+        "constraints": [
+        ],
+        "relation": null
+    }
+
+Sie erfahren mehr zu Feldoptionen auf den nächsten Seiten.
+
+Anlegen von Feldern samt Validierungsbeschränkungen::
+
+    curl -X POST "https://localhost/aaas/service/fields?groups[]=constraint&groups[]=constraintOption" ...
+
+.. code-block:: JSON
+
+    {
+      "name" : "title",
+      "dataType" : "string",
+      "service" : "/aaas/repository/services/2",
+      "constraints" : [
+        {
+          "name": "NotBlank",
+          "constraintOptions": [
+            {
+              "name": "message",
+              "value": "This value should be not blank."
+            }
+          ]
+        }
+      ]
+    }
+
+.. code-block::JSON
+
+    {
+        "id": 4,
+        "name": "title",
+        "description": null,
+        "dataType": "string",
+        "length": null,
+        "dataTypePrecision": null,
+        "dataTypeScale": null,
+        "isUnique": false,
+        "isNullable": false,
+        "service": "/aaas/repository/services/2",
+        "fieldOptions": [
+        ],
+        "constraints": [
+            {
+                "id": 2,
+                "name": "NotBlank",
+                "field": "/aaas/service/fields/19",
+                "constraintOptions": [
+                    {
+                        "id": 1,
+                        "name": "message",
+                        "value": "This value should be not blank.",
+                        "constraint": "/aaas/field/constraints/2"
+                    }
+                ]
+            }
+        ],
+        "relation": null
+    }
+
+Sie erfahren mehr zu Validierungsbeschränkungen auf den nächsten Seiten.
 
 Felder löschen
 --------------

@@ -144,7 +144,7 @@ Das Repositorium wird gelöscht, wenn es sich in Ihrer Datenbank befindet.
 Serialisierungsgruppen
 ----------------------
 
-Sie finden im folgenden eine Übersicht der verwendeten Serialisierungsgruppen von Repositorien:
+Sie finden im Folgenden eine Übersicht der verwendeten Serialisierungsgruppen von Repositorien:
 
 +--------------+------------------------------------------------------+
 |  **Gruppe**  |                **Definition**                        |

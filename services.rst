@@ -121,7 +121,7 @@ Der API-Server antwortet mit dem HTTP-Statuscode 204.
 Serialisierungsgruppen
 ----------------------
 
-Sie finden im folgenden eine Übersicht der verwendeten Serialisierungsgruppen von Services:
+Sie finden im Folgenden eine Übersicht der verwendeten Serialisierungsgruppen von Services:
 
 +--------------+------------------------------------------------------+
 |  **Gruppe**  |                **Definition**                        |
