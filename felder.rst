@@ -381,13 +381,13 @@ Mithilfe der ``relation``-Serialisierungsgruppen können Sie auch Felder anlegen
 .. code-block::JSON
 
     {
-      "name": "author",
-      "dataType": "relation",
-      "service": "/aaas/repository/services/1",
-      "relation": {
-        "targetEntity": "Author",
-        "type": "ManyToOne"
-      }
+        "name": "author",
+        "dataType": "relation",
+        "service": "/aaas/repository/services/1",
+        "relation": {
+            "targetEntity": "Author",
+            "type": "ManyToOne"
+        }
     }
 
 .. code-block::JSON
