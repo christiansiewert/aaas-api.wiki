@@ -339,7 +339,7 @@ Anlegen von Feldern samt Validierungsbeschränkungen::
       ]
     }
 
-.. code-block::JSON
+.. code-block:: JSON
 
     {
         "id": 4,
@@ -378,7 +378,7 @@ Mithilfe der ``relation``-Serialisierungsgruppe können Sie auch Felder anlegen,
 
     curl -X POST "https://localhost/aaas/service/fields?groups[]=relation" ...
 
-.. code-block::JSON
+.. code-block:: JSON
 
     {
       "name": "author",
@@ -390,7 +390,7 @@ Mithilfe der ``relation``-Serialisierungsgruppe können Sie auch Felder anlegen,
       }
     }
 
-.. code-block::JSON
+.. code-block:: JSON
 
     {
         "id": 4,
