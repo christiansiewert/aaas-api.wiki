@@ -269,7 +269,7 @@ Sie finden im Folgenden eine Übersicht der verwendeten Serialisierungsgruppen v
 | fieldOption      | Serialisiert/Deserialisiert ``fieldOption``-Attribute      |
 +------------------+------------------------------------------------------------+
 
-So können Sie beispielsweise Felder und FeldOptionen in einem Schritt anlegen. Beim Generieren Ihrer Datenbankstruktur, werden Feldoptionen an die unter Ihrer Applikation befindliche Datenbank weitergereicht::
+So können Sie beispielsweise Felder und FeldOptionen in einem Schritt anlegen. Beim Generieren Ihrer Datenbankstruktur, werden Feldoptionen an die sich unter Ihrer Applikation befindliche Datenbank weitergereicht::
 
     curl -X POST "https://localhost/aaas/service/fields?groups[]=fieldOption" ...
 
@@ -373,3 +373,53 @@ Anlegen von Feldern samt Validierungsbeschränkungen::
     }
 
 Sie erfahren mehr zu Validierungsbeschränkungen auf den nächsten Seiten.
+
+Mithilfe der ``relation``-Serialisierungsgruppen können Sie auch Felder anlegen, die ihrerseits als Relation für andere Felder dienen::
+
+    curl -X POST "https://localhost/aaas/service/fields?groups[]=relation" ...
+
+.. code-block::JSON
+
+    {
+      "name": "author",
+      "dataType": "relation",
+      "service": "/aaas/repository/services/1",
+      "relation": {
+        "targetEntity": "Author",
+        "type": "ManyToOne"
+      }
+    }
+
+.. code-block::JSON
+
+    {
+        "id": 4,
+        "name": "author",
+        "description": null,
+        "dataType": "relation",
+        "length": null,
+        "dataTypePrecision": null,
+        "dataTypeScale": null,
+        "isUnique": false,
+        "isNullable": false,
+        "service": "/aaas/repository/services/1",
+        "fieldOptions": [
+        ],
+        "constraints": [
+        ],
+        "relation": {
+            "id": 1,
+            "type": "ManyToOne",
+            "targetEntity": "Author",
+            "mappedBy": null,
+            "inversedBy": null,
+            "orphanRemoval": false,
+            "joinColumnName": null,
+            "joinColumnReferencedColumnName": "id",
+            "joinColumnIsUnique": false,
+            "joinColumnIsNullable": true,
+            "field": "/aaas/service/fields/4"
+        }
+    }
+
+Sie erfahren mehr zu Relationen auf den nächsten Seiten.
