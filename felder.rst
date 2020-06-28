@@ -374,20 +374,20 @@ Anlegen von Feldern samt Validierungsbeschränkungen::
 
 Sie erfahren mehr zu Validierungsbeschränkungen auf den nächsten Seiten.
 
-Mithilfe der ``relation``-Serialisierungsgruppen können Sie auch Felder anlegen, die ihrerseits als Relation für andere Felder dienen::
+Mithilfe der ``relation``-Serialisierungsgruppe können Sie auch Felder anlegen, die ihrerseits als Relation für andere Felder dienen::
 
     curl -X POST "https://localhost/aaas/service/fields?groups[]=relation" ...
 
 .. code-block::JSON
 
     {
-        "name": "author",
-        "dataType": "relation",
-        "service": "/aaas/repository/services/1",
-        "relation": {
-            "targetEntity": "Author",
-            "type": "ManyToOne"
-        }
+      "name": "author",
+      "dataType": "relation",
+      "service": "/aaas/repository/services/1",
+      "relation": {
+        "targetEntity": "Author",
+        "type": "ManyToOne"
+      }
     }
 
 .. code-block::JSON
