@@ -269,7 +269,10 @@ Sie finden im Folgenden eine Übersicht der verwendeten Serialisierungsgruppen v
 | fieldOption      | Serialisiert/Deserialisiert ``fieldOption``-Attribute      |
 +------------------+------------------------------------------------------------+
 
-So können Sie beispielsweise Felder und FeldOptionen in einem Schritt anlegen. Beim Generieren Ihrer Datenbankstruktur, werden Feldoptionen an die sich unter Ihrer Applikation befindliche Datenbank weitergereicht::
+Deserialiserung von Feldoptionen
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+So können Sie Felder und Feldoptionen in einem Schritt anlegen. Beim Generieren Ihrer Datenbankstruktur, werden Feldoptionen an die sich unter Ihrer Applikation befindliche Datenbank weitergereicht::
 
     curl -X POST "https://localhost/aaas/service/fields?groups[]=fieldOption" ...
 
@@ -316,7 +319,10 @@ So können Sie beispielsweise Felder und FeldOptionen in einem Schritt anlegen. 
 
 Sie erfahren mehr zu Feldoptionen auf den nächsten Seiten.
 
-Anlegen von Feldern samt Validierungsbeschränkungen::
+Deseralisierung von Feldvalidierungen
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+::
 
     curl -X POST "https://localhost/aaas/service/fields?groups[]=constraint&groups[]=constraintOption" ...
 
@@ -373,6 +379,9 @@ Anlegen von Feldern samt Validierungsbeschränkungen::
     }
 
 Sie erfahren mehr zu Validierungsbeschränkungen auf den nächsten Seiten.
+
+Deseralisierung von Feldrelationen
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Mithilfe der ``relation``-Serialisierungsgruppe können Sie auch Felder anlegen, die ihrerseits als Relation für andere Felder dienen::
 
