@@ -116,6 +116,9 @@ Wenn Sie den Abschnitt *Eingebettete Ressourcen* im Kapitel *Grundlagen* gelesen
 | service      | Serialisiert/Deserialisiert ``service``-Attribute    |
 +--------------+------------------------------------------------------+
 
+Deseralisierung von Repositorien
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
 Sie können Serialisierungsgruppen auch zur Deserialisierung benutzen. So sind Sie nicht nur in der Lage, eingebettete Ressourcen ohne zusätzliche HTTP-Requests abzufragen, sondern ebenso anzulegen und auch zu bearbeiten. Im folgenden Beispiel legen wir ein Projekt und zusätzlich zwei Repositorien an::
 
     curl -X POST "https://localhost/aaas/projects?groups[]=repository" ...
@@ -164,6 +167,9 @@ Der API-Server antwortet dann mit dem HTTP-Statuscode 201 (Ressource angelegt) u
             }
         ]
     }
+
+Deseralisierung von Repositorien und Services
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Analog dazu können Sie auch gleich Services mit anlegen::
 

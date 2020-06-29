@@ -131,9 +131,12 @@ Sie finden im Folgenden eine Übersicht der verwendeten Serialisierungsgruppen v
 | repository   | Serialisiert/Deserialisiert ``repository``-Attribute |
 +--------------+------------------------------------------------------+
 
-Serialisierung von ``repository``-Attributen::
+Serialisierung von Repositorien
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-        curl -X GET "https://localhost/aaas/repository/services/1?groups[]=repository" ...
+::
+
+    curl -X GET "https://localhost/aaas/repository/services/1?groups[]=repository" ...
 
 .. code-block:: JSON
 
@@ -155,7 +158,8 @@ Serialisierung von ``repository``-Attributen::
         ]
     }
 
-Serialisierung von ``repository``- und ``project``-Attributen::
+Serialisierung von Projekten und Repositorien
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
     curl -X GET "https://localhost/aaas/repository/services/1?groups[]=repository&groups[]=project" ...
 

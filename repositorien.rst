@@ -156,6 +156,9 @@ Sie finden im Folgenden eine Übersicht der verwendeten Serialisierungsgruppen v
 
 .. Hint:: Wie Sie anhand der Tabelle erkennen können, können Sie Projekte über Repositorien deserialisieren. So ist es beispielsweise möglich, ein Repositorium anzulegen und gleichzeitig auch ein zugehöriges Projekt. Objekthierarchisch gesehen, befinden sich Repositorien unterhalb von Projekten. Aus Gründen der Designphilosophie empfehlen wir daher immer den umgekehrten Weg: Legen Sie Projekte samt Repositorien an, aber legen Sie keine Repositorien samt Projekte an.
 
+Deseralisierung von Projekten
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
 Folgendes würde funktionieren, wird von uns aber nicht empfohlen::
 
     curl -X POST https://localhost/aaas/project/repositories?groups[]=project
@@ -188,6 +191,9 @@ Folgendes würde funktionieren, wird von uns aber nicht empfohlen::
     }
 
 Sie sollten Serialisierungsgruppen benutzen, um über- und untergeordnete Objekte zu serialisieren. Deserialisieren sollten Sie immer nur untergeordnete Objekte.
+
+Deseralisierung von Services
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 So können Sie die Gruppen benutzen, um beispielsweise Repositorien samt Services anzulegen::
 
@@ -240,6 +246,9 @@ So können Sie die Gruppen benutzen, um beispielsweise Repositorien samt Service
         ]
     }
 
+Serialisierung von Projekten
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
 Um ``project``- oder ``service``-Attribute zusätzlich serialisieren zu lassen, geben Sie einfach die entsprechenden Serialisierungsgruppen an::
 
     curl -X GET "https://localhost/aaas/project/repositories/4?groups[]=project" ...
@@ -264,7 +273,10 @@ Um ``project``- oder ``service``-Attribute zusätzlich serialisieren zu lassen, 
         ]
     }
 
-Serialisierung von Projekten und Services::
+Serialisierung von Projekten und Services
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+::
 
     curl -X GET "https://localhost/aaas/project/repositories/4?groups[]=project&groups[]=service" ...
 
