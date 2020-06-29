@@ -161,6 +161,8 @@ Serialisierung von Repositorien
 Serialisierung von Projekten und Repositorien
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+::
+
     curl -X GET "https://localhost/aaas/repository/services/1?groups[]=repository&groups[]=project" ...
 
 .. code-block:: JSON
