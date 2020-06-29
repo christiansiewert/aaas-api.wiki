@@ -36,14 +36,14 @@ Datentypen
 HTTP-Request-Body
 -----------------
 
-Es reicht aus den Namen und Typ des entsprechenden Datenattributes zu spezifizieren, wenn Sie ein Feld anlegen wollen. Je nachdem welchen Datentyp Sie benutzen möchten, müssen Sie noch weitere Daten im HTTP-Request-Body mitschicken.
+Es reicht aus den Namen und Typ des entsprechenden Datenattributes zu spezifizieren, wenn Sie ein Feld anlegen wollen. Wenn Sie keinen Datentyp spezifizieren, dann wird standardmäßig eine variable Zeichenkette mit einer Länge von 255 Zeichen angelegt. Je nachdem welchen Datentyp Sie benutzen möchten, müssen Sie noch weitere Daten im HTTP-Request-Body mitsenden.
 
 +-------------------+---------------------------------------------------+--------------+
 | **Schlüssel**     | **Beschreibung**                                  | **Optional** |
 +-------------------+---------------------------------------------------+--------------+
 | name              | Der Name des Datenattributes.                     | Nein         |
 +-------------------+---------------------------------------------------+--------------+
-| dataType          | Der Datentyp Ihres Feldes.                        | Nein         |
+| dataType          | Der Datentyp Ihres Feldes.                        | Ja           |
 +-------------------+---------------------------------------------------+--------------+
 | description       | Beschreibungstext.                                | Ja           |
 +-------------------+---------------------------------------------------+--------------+
