@@ -35,7 +35,7 @@ Wir legen ein Repositorium über eine dereferenzierbare IRI an::
 
     {
       "name": "Blog",
-      "description": "Blog repository."
+      "description": "Blog repository.",
       "project" : "/aaas/projects/1"
     }
 
@@ -46,7 +46,7 @@ Der API-Server antwortet mit dem angelegten Repositorium:
     {
         "id": 1,
         "name": "Blog",
-        "description": "Blog repository."
+        "description": "Blog repository.",
         "project": "/aaas/projects/1",
         "services": [
         ]
@@ -71,7 +71,7 @@ Beim Bearbeiten eines Repositoriums gehen Sie gleichermaßen vor, wie beim Bearb
     {
         "id": 1,
         "name": "Edited Blog",
-        "description": "My edited Blog repository"
+        "description": "My edited Blog repository",
         "project": "/aaas/projects/1",
         "services": [
         ]
@@ -125,7 +125,7 @@ Um sich alle Repositorien anzeigen zu lassen, die einem bestimmten API-Projekt z
         {
             "id": 2,
             "name": "Shop",
-            "description": "Shop repository."
+            "description": "Shop repository.",
             "project": "/aaas/projects/1",
             "services": [
             ]
