@@ -394,7 +394,7 @@ Mithilfe der ``relation``-Serialisierungsgruppe können Sie auch Felder anlegen,
       "dataType": "relation",
       "service": "/aaas/repository/services/1",
       "relation": {
-        "targetEntity": "Author",
+        "service": "/aaas/repository/services/2",
         "type": "ManyToOne"
       }
     }
@@ -419,7 +419,6 @@ Mithilfe der ``relation``-Serialisierungsgruppe können Sie auch Felder anlegen,
         "relation": {
             "id": 1,
             "type": "ManyToOne",
-            "targetEntity": "Author",
             "mappedBy": null,
             "inversedBy": null,
             "orphanRemoval": false,
@@ -427,7 +426,8 @@ Mithilfe der ``relation``-Serialisierungsgruppe können Sie auch Felder anlegen,
             "joinColumnReferencedColumnName": "id",
             "joinColumnIsUnique": false,
             "joinColumnIsNullable": true,
-            "field": "/aaas/service/fields/4"
+            "field": "/aaas/service/fields/4",
+            "service": "/aaas/repository/services/2"
         }
     }
 
