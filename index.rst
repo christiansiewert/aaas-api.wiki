@@ -23,8 +23,8 @@ Willkommen zur Dokumentation von *AaaS-API*.
    services
    felder
    feldoptionen
-   feldrelationen
    feldvalidierungen
+   feldrelationen
    build_api
 
 .. toctree::

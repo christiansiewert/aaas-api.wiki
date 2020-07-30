@@ -107,7 +107,7 @@ Serialiserung von Feldern
 
 Um zusätzlich zu den Feldoptionen die zugehörigen Felder serialisieren zu lassen, senden Sie einen entsprechenden HTTP-Query-Paramater und setzen ihn auf ``field``::
 
-     curl -X DELETE https://${"host"}/aaas/field/options?field=1&groups[]=field ...
+     curl -X DELETE https://localhost/aaas/field/options?field=1&groups[]=field ...
 
 .. code-block:: JSON
 
