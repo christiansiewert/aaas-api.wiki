@@ -24,7 +24,7 @@ Wir separieren die von Ihnen entworfene und von uns erstellte API von unserem Sy
 HTTP-Clients
 ------------
 
-Um sich mit *AaaS-API* vertraut zu machen und Anfragen an die API-Endpunkte zu stellen, können Sie einen HTTP-Client Ihrer Wahl benutzen. Im Prinzip reicht dafür schon das Kommandozeilen-Programm `cURL`_. Wir empfehlen `Postman`_ oder die Chrome-Erweiterung `Restlet-Client`_. Wenn Sie *AaaS-API* innerhalb Ihrer Entwicklungsumgebung benutzen, sodass die Umgebungsvariable ``APP_ENV`` in der `.env`_-Datei auf ``dev`` gesetzt ist, dann können Sie auch `Swagger UI`_ benutzen. Rufen Sie dafür einfach https://localhost/aaas in Ihrem Browser auf.
+Um sich mit *AaaS-API* vertraut zu machen und Anfragen an die API-Endpunkte zu stellen, können Sie einen HTTP-Client Ihrer Wahl benutzen. Im Prinzip reicht dafür schon das Kommandozeilen-Programm `cURL`_. Wir empfehlen `Postman`_ oder die Chrome-Erweiterung `Restlet-Client`_. Wenn Sie *AaaS-API* innerhalb Ihrer Entwicklungsumgebung benutzen, sodass die Umgebungsvariable ``APP_ENV`` in der `.env`_-Datei auf ``dev`` gesetzt ist, dann können Sie auch `Swagger UI`_ benutzen. Rufen Sie dafür einfach https://localhost in Ihrem Browser auf.
 
 HTTP-Header
 -----------
