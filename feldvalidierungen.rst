@@ -207,5 +207,113 @@ Sie finden im Folgenden eine Übersicht der verwendeten Serialisierungsgruppen v
 | constraintOption | Serialisiert/Deserialisiert ``constraintOption``-Attribute |
 +------------------+------------------------------------------------------------+
 
+Serialiserung von Feldern
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Um zusätzlich zu den Feldvalidierungen die zugehörigen Felder serialisieren zu lassen, senden Sie einen entsprechenden HTTP-Query-Paramater und setzen ihn auf ``field``::
+
+     curl -X GET https://localhost/aaas/field/constraints?groups[]=field ...
+
+.. code-block:: JSON
+
+    [
+        {
+            "id": 1,
+            "name": "NotBlank",
+            "field": {
+                "id": 1,
+                "name": "name",
+                "description": null,
+                "dataType": "string",
+                "length": 100,
+                "dataTypePrecision": null,
+                "dataTypeScale": null,
+                "isUnique": false,
+                "isNullable": false,
+                "service": "/aaas/repository/services/2",
+                "fieldOptions": [
+                ],
+                "constraints": [
+                    "/aaas/field/constraints/1"
+                ],
+                "relation": null
+            },
+            "constraintOptions": [
+                "/aaas/field/constraint/options/1"
+            ]
+        }
+    ]
+
+Serialiserung von Validierungsoptionen
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Sie setzen den HTTP-Query-Parameter für Serialisierungsgruppen auf ``constraintOption``::
+
+     curl -X GET https://localhost/aaas/field/constraints?groups[]=constraintOption ...
+
+.. code-block:: JSON
+
+    [
+        {
+            "id": 1,
+            "name": "NotBlank",
+            "field": "/aaas/service/fields/1",
+            "constraintOptions": [
+                {
+                    "id": 1,
+                    "name": "message",
+                    "value": "This value should be not blank.",
+                    "constraint": "/aaas/field/constraints/1"
+                }
+            ]
+        }
+    ]
+
+Deserialiserung von Validierungsoptionen
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Sie setzen den HTTP-Query-Parameter für Serialisierungsgruppen auf ``constraintOption`` und senden valide Objekattribute::
+
+     curl -X POST https://localhost/aaas/field/constraints?groups[]=constraintOption ...
+
+.. code-block:: JSON
+
+    {
+      "name": "Isbn",
+      "field": "/aaas/service/fields/1",
+      "constraintOptions": [
+        {
+          "name": "type",
+          "value": "isbn10"
+        },
+        {
+          "name": "message",
+          "value": "This is not a valid isbn10 book number."
+        }
+      ]
+    }
+
+.. code-block:: JSON
+
+    {
+        "id": 2,
+        "name": "Isbn",
+        "field": "/aaas/service/fields/1",
+        "constraintOptions": [
+            {
+                "id": 2,
+                "name": "type",
+                "value": "isbn10",
+                "constraint": "/aaas/field/constraints/2"
+            },
+            {
+                "id": 3,
+                "name": "message",
+                "value": "This is not a valid isbn10 book number.",
+                "constraint": "/aaas/field/constraints/2"
+            }
+        ]
+    }
+
 .. _Symfony-Dokumentation: https://symfony.com/doc/current/reference/constraints.html
 .. _Constraint.php: https://github.com/christiansiewert/aaas-api/blob/master/src/App/Entity/Constraint.php#L68
