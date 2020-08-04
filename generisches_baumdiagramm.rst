@@ -13,7 +13,7 @@ Tree-Service anlegen
 
 Sie erzeugen ein Projekt samt Repositorium und einen Service vom Typ ``tree``::
 
-    curl -X POST "https://localhost/aaas/projects?groups[]=project&groups[]=repository&groups[]=service&groups[]=field" ...
+    curl -X POST "https://localhost/aaas/projects?groups[]=repository&groups[]=service" ...
 
 .. code-block:: JSON
 
@@ -25,18 +25,7 @@ Sie erzeugen ein Projekt samt Repositorium und einen Service vom Typ ``tree``::
                 "services":[
                     {
                         "name":"Family",
-                        "type":"tree",
-                        "fields":[
-                            {
-                                "name":"name",
-                                "dataType":"string",
-                                "length":255
-                            },
-                            {
-                                "name":"birthdate",
-                                "dataType":"date"
-                            }
-                        ]
+                        "type":"tree"
                     }
                 ]
             }
@@ -56,50 +45,39 @@ Der API-Server antwortet mit dem HTTP-Statuscode 201 und der eben gerade erzeugt
                 "id": 1,
                 "name": "Examples",
                 "description": null,
+                "project": "/aaas/projects/1",
                 "services": [
                     {
                         "id": 1,
                         "name": "Family",
                         "description": null,
                         "type": "tree",
+                        "repository": "/aaas/project/repositories/1",
                         "fields": [
-                            {
-                                "id": 1,
-                                "name": "name",
-                                "description": null,
-                                "dataType": "string",
-                                "length": 255,
-                                "dataTypePrecision": null,
-                                "dataTypeScale": null,
-                                "isUnique": false,
-                                "isNullable": false,
-                                "options": [
-                                ],
-                                "constraints": [
-                                ],
-                                "relation": null
-                            },
-                            {
-                                "id": 2,
-                                "name": "birthdate",
-                                "description": null,
-                                "dataType": "date",
-                                "length": null,
-                                "dataTypePrecision": null,
-                                "dataTypeScale": null,
-                                "isUnique": false,
-                                "isNullable": false,
-                                "options": [
-                                ],
-                                "constraints": [
-                                ],
-                                "relation": null
-                            }
                         ]
                     }
                 ]
             }
         ]
+    }
+
+Sie ordnen dem Service anschließend noch zwei Felder zu::
+
+    curl -X POST  "https://localhost/aaas/service/fields" ...
+
+.. code-block:: JSON
+
+    {
+        "name": "name",
+        "service": "/aaas/repository/services/1"
+    }
+
+.. code-block:: JSON
+
+    {
+      "name": "birthdate",
+      "dataType": "date",
+      "service": "/aaas/repository/services/1"
     }
 
 Migration des Systems
