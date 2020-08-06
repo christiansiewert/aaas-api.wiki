@@ -14,17 +14,17 @@ Wir implementieren eine ganze Reihe an verschiedenen Filtertypen:
 +--------------+---------------------------------------------------------------------------------------------+
 |    **Typ**   |                **Definition**                                                               |
 +--------------+---------------------------------------------------------------------------------------------+
-| string       | Ermöglicht das Filter nach Zeichenketten.                                                   |
+| string       | Ermöglicht das Filtern nach Zeichenketten.                                                  |
 +--------------+---------------------------------------------------------------------------------------------+
-| date         | Ermöglicht das Filter nach Datumsformaten.                                                  |
+| date         | Ermöglicht das Filtern nach Datumsformaten.                                                 |
 +--------------+---------------------------------------------------------------------------------------------+
-| boolean      | Ermöglicht das Filter nach ``true``- und ``false``-Werten                                   |
+| boolean      | Ermöglicht das Filtern nach ``true``- und ``false``-Werten                                  |
 +--------------+---------------------------------------------------------------------------------------------+
-| numeric      | Ermöglicht das Filter nach numerischen Angaben.                                             |
+| numeric      | Ermöglicht das Filtern nach numerischen Angaben.                                            |
 +--------------+---------------------------------------------------------------------------------------------+
-| range        | Ermöglicht das Filter nach Wertebereichen.                                                  |
+| range        | Ermöglicht das Filtern nach Wertebereichen.                                                 |
 +--------------+---------------------------------------------------------------------------------------------+
-| exists       | Ermöglicht das Filter nach ungleich ``null``-Werten.                                        |
+| exists       | Ermöglicht das Filtern nach ungleich ``null``-Werten.                                       |
 +--------------+---------------------------------------------------------------------------------------------+
 | order        | Ermöglicht auf- und absteigende Sortierung nach entsprechenden Kriterien.                   |
 +--------------+---------------------------------------------------------------------------------------------+
