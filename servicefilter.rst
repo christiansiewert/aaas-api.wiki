@@ -55,4 +55,74 @@ Der Stringfilter ermöglicht das Filtern nach bestimmten Zeichenketten. Die zu f
 | word_start         | Sucht nach Wörtern, die mit der Zeichenkette beginnen. ``LIKE text% OR LIKE % text%`` |
 +--------------------+---------------------------------------------------------------------------------------+
 
+Sie senden einen HTTP-POST-Request an den entsprechenden Endpunkt::
 
+    curl -X POST "https://localhost/aaas/service/filters?groups[]=filterProperty" ...
+
+.. code-block:: JSON
+
+    {
+      "type": "string",
+      "service": "/aaas/repository/services/3",
+      "properties": [
+        {
+          "field": "/aaas/service/fields/1",
+          "value": "start"
+        }
+      ]
+    }
+
+Im obigen Beispiel legen wir einen ``String``-Filter für den entsprechenden Service an und belegen dabei ein Feld mit der ``start``-Match-Strategie.
+
+[BEISPIEL]
+
+Datefilter
+^^^^^^^^^^
+
+Der Datefilter erlaubt das Filtern nach Datumsformaten. Wenn Sie ein Servicefeld vom Datentyp ``date``, ``time`` oder ``datetime`` definiert haben, dann können Sie mithilfe des Datefilters beispielsweise alle Datensätze abfragen, deren Feldwert nach oder vor einem bestimmten Datum liegt. Selbstverständlich können Abfragen auch kombiniert werden.
+
+Beim Abfragen können Sie später folgende HTTP-Query-Parameter setzen:
+
++--------------------+---------------------------------------------------------------------------------------+
+|    **Parameter**   |                **Definition**                                                         |
++--------------------+---------------------------------------------------------------------------------------+
+| after              | Feldwert liegt nach dem Datum (Inkl. Datum). ``?field[after]=date``                   |
++--------------------+---------------------------------------------------------------------------------------+
+| before             | Feldwert liegt vor dem Datum (Inkl. Datum). ``?field[before]=date``                   |
++--------------------+---------------------------------------------------------------------------------------+
+| strictly_after     | Feldwert liegt nach dem Datum (Exkl. Datum). ``?field[strictly_after]=date``          |
++--------------------+---------------------------------------------------------------------------------------+
+| strictly_before    | Feldwert liegt vor dem Datum (Exkl. Datum). ``?field[strictly_before]=date``          |
++--------------------+---------------------------------------------------------------------------------------+
+
+Wenn das Servicefeld ``null`` beinhalten kann, dann können Sie entsprechende Datensätze inkludieren oder exkludieren. Setzen Sie dafür beim Anlegen der entsprechenden ``filterProperty`` ``value`` einfach auf einen der folgenden Werte:
+
++-------------------------------+----------------------------------------------------------------------------+
+|    **Value**                  |                **Definition**                                              |
++-------------------------------+----------------------------------------------------------------------------+
+| exclude_null                  | ``null``-Werte werden exkludiert.                                          |
++-------------------------------+----------------------------------------------------------------------------+
+| include_null_before           | Betrachtet Datensätze als Älteste.                                         |
++-------------------------------+----------------------------------------------------------------------------+
+| include_null_after            | Betrachtet Datensätze als Jüngste.                                         |
++-------------------------------+----------------------------------------------------------------------------+
+| include_null_before_and_after | ``null``-Werte werden inkludiert.                                          |
+|+-------------------------------+---------------------------------------------------------------------------+
+
+Sie senden einen HTTP-POST-Request an den entsprechenden Endpunkt::
+
+    curl -X POST "https://localhost/aaas/service/filters?groups[]=filterProperty" ...
+
+.. code-block:: JSON
+
+    {
+      "type": "date",
+      "service": "/aaas/repository/services/3",
+      "properties": [
+        {
+          "field": "/aaas/service/fields/4"
+        }
+      ]
+    }
+
+[BEISPIEL]
