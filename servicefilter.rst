@@ -107,7 +107,7 @@ Wenn das Servicefeld ``null`` beinhalten kann, dann können Sie entsprechende Da
 | include_null_after            | Betrachtet Datensätze als Jüngste.                                         |
 +-------------------------------+----------------------------------------------------------------------------+
 | include_null_before_and_after | ``null``-Werte werden inkludiert.                                          |
-|+-------------------------------+---------------------------------------------------------------------------+
+|+------------------------------+----------------------------------------------------------------------------+
 
 Sie senden einen HTTP-POST-Request an den entsprechenden Endpunkt::
 
@@ -121,6 +121,27 @@ Sie senden einen HTTP-POST-Request an den entsprechenden Endpunkt::
       "properties": [
         {
           "field": "/aaas/service/fields/4"
+        }
+      ]
+    }
+
+[BEISPIEL]
+
+Booleanfilter
+^^^^^^^^^^^^^
+
+Der Booleanfilter ermöglicht das Filtern nach ``true``- oder ``false``-Werten. Wenn Sie ein Servicefeld vom Typ ``boolean`` definiert haben, dann können Sie später alle Datensätze abfragen, für die der entsprechende Feldwert auf ``true`` oder ``false`` gesetzt ist::
+
+    curl -X POST "https://localhost/aaas/service/filters?groups[]=filterProperty" ...
+
+.. code-block:: JSON
+
+    {
+      "type": "boolean",
+      "service": "/aaas/repository/services/1",
+      "properties": [
+        {
+          "field": "/aaas/service/fields/3"
         }
       ]
     }
