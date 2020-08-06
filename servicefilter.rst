@@ -107,7 +107,7 @@ Wenn das Servicefeld ``null`` beinhalten kann, dann können Sie entsprechende Da
 | include_null_after            | Betrachtet Datensätze als Jüngste.                                         |
 +-------------------------------+----------------------------------------------------------------------------+
 | include_null_before_and_after | ``null``-Werte werden inkludiert.                                          |
-|+------------------------------+----------------------------------------------------------------------------+
++-------------------------------+----------------------------------------------------------------------------+
 
 Sie senden einen HTTP-POST-Request an den entsprechenden Endpunkt::
 
