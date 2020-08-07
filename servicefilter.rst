@@ -242,7 +242,7 @@ Sie senden einen HTTP-Post-Request an den entsprechenden Endpunkt::
 Orderfilter
 ^^^^^^^^^^^
 
-Der Orderfilter ermöglicht das feldbasierte auf- und absteigende Sortieren Ihrer API-Kollektionen. Bei der späteren Verwendung müssen Sie, wenn Sie keinen Standard definiert haben, die Sortierreihenfolge angeben::
+Der Orderfilter ermöglicht das feldbasierte auf- und absteigende Sortieren Ihrer API-Kollektionen. Bei der späteren Verwendung müssen Sie, wenn Sie keinen Standard definiert haben, die Sortierreihenfolge angeben:
 
 +--------------------+---------------------------------------------------------------------------------------+
 |    **Parameter**   |                **Definition**                                                         |
