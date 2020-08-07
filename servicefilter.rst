@@ -439,7 +439,7 @@ Sie können auch eine Standard-Sortierreihenfolge festlegen, indem Sie als Wert 
 
 Beachten Sie bitte, dass wir im Request oben ``value`` auf ``ASC`` gesetzt haben. ``?order[field]`` sortiert später also automatisch aufsteigend und erwartet dementsprechend keinen Wert für den Parameter.
 
-Beispiel zur Verwendung (ollektion aufsteigend nach ``name`` sortieren)::
+Beispiel zur Verwendung (Kollektion aufsteigend nach ``name`` sortieren)::
 
     curl -X GET "https://localhost/api/shop/products?order[name]" ...
 
