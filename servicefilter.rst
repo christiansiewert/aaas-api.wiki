@@ -76,9 +76,9 @@ Sie senden einen HTTP-POST-Request an den entsprechenden Endpunkt::
 
 Im obigen Beispiel legen wir einen ``String``-Filter für den entsprechenden Service an und belegen dabei ein Feld mit der ``start``-Match-Strategie.
 
-Beispiel zur Verwendung::
+Beispiel zur Verwendung (Alle Produkte, deren Name mit "kern" anfangen)::
 
-    curl -X GET "https://localhost/api/shop/products?name=kern" ... # Alle Produkte, deren Name mit "kern" anfangen.
+    curl -X GET "https://localhost/api/shop/products?name=kern" ...
 
 .. code-block:: JSON
 
@@ -142,9 +142,9 @@ Sie senden einen HTTP-POST-Request an den entsprechenden Endpunkt::
       ]
     }
 
-Beispiel zur Verwendung::
+Beispiel zur Verwendung (Alle Produkte, die vor dem 15.08.2020 erstellt wurde)::
 
-    curl -X GET "https://localhost/api/shop/products?createdAt[before]=2020-08-15" ... # Alle Produkte, die vor dem 15.08.2020 erstellt wurde.
+    curl -X GET "https://localhost/api/shop/products?createdAt[before]=2020-08-15" ...
 
 .. code-block:: JSON
 
@@ -167,9 +167,9 @@ Beispiel zur Verwendung::
         }
     ]
 
-Beispiel zur Verwendung::
+Beispiel zur Verwendung (Alle Produkte, die nach dem 20.08.2020 und einschließlich vor dem 01.09.2020 erstellt wurde)::
 
-    curl -X GET "https://localhost/api/shop/products?createdAt[after]=2020-08-20&createdAt[before_strictly]=2020-09-01" ... # Alle Produkte, die nach dem 20.08.2020 und einschließlich vor dem 01.09.2020 erstellt wurde.
+    curl -X GET "https://localhost/api/shop/products?createdAt[after]=2020-08-20&createdAt[before_strictly]=2020-09-01" ...
 
 .. code-block:: JSON
 
@@ -219,9 +219,9 @@ Der Booleanfilter ermöglicht das Filtern nach ``true``- oder ``false``-Werten. 
       ]
     }
 
-Beispiel zur Verwendung::
+Beispiel zur Verwendung (Alle Produkte, für die ``isInStock`` auf ``false`` gesetzt ist)::
 
-    curl -X GET "https://localhost/api/shop/products?isInStock=false" ... # Alle Produkte, für die ``isInStock`` auf ``false`` gesetzt ist.
+    curl -X GET "https://localhost/api/shop/products?isInStock=false" ...
 
 .. code-block:: JSON
 
@@ -264,9 +264,9 @@ Der Numericfilter ermöglicht das Filtern nach Werten auf numerischen Feldern::
       ]
     }
 
-Beispiel zur Verwendung::
+Beispiel zur Verwendung (Alle Produkte, deren Produktpreis ``20`` beträgt)::
 
-    curl -X GET "https://localhost/api/shop/products?price=20" ... # Alle Produkte, deren Produktpreis ``20`` beträgt.
+    curl -X GET "https://localhost/api/shop/products?price=20" ...
 
 .. code-block:: JSON
 
@@ -327,9 +327,9 @@ Sie senden einen HTTP-Post-Request an den entsprechenden Endpunkt::
       ]
     }
 
-Beispiel zur Verwendung::
+Beispiel zur Verwendung (Alle Produkte mit einer Preisspanne zwischen 150 und 300)::
 
-    curl -X GET "https://localhost/api/shop/products?price[gt]=150&price[lt]=300" ... # Alle Produkte mit einer Preisspanne zwischen 150 und 300
+    curl -X GET "https://localhost/api/shop/products?price[gt]=150&price[lt]=300" ...
 
 .. code-block:: JSON
 
@@ -382,9 +382,9 @@ Sie senden einen HTTP-Post-Request an den entsprechenden Endpunkt::
       ]
     }
 
-Beispiel zur Verwendung::
+Beispiel zur Verwendung (Alle Produkte, bei denen ``transportFees`` nicht auf ``null`` gesetzt ist)::
 
-    curl -X GET "https://localhost/api/shop/products?exists[transportFees]=true" ... # Alle Produkte, bei denen ``transportFees`` nicht auf ``null`` gesetzt ist.
+    curl -X GET "https://localhost/api/shop/products?exists[transportFees]=true" ...
 
 .. code-block:: JSON
 
@@ -439,9 +439,9 @@ Sie können auch eine Standard-Sortierreihenfolge festlegen, indem Sie als Wert 
 
 Beachten Sie bitte, dass wir im Request oben ``value`` auf ``ASC`` gesetzt haben. ``?order[field]`` sortiert später also automatisch aufsteigend und erwartet dementsprechend keinen Wert für den Parameter.
 
-Beispiel zur Verwendung::
+Beispiel zur Verwendung (ollektion aufsteigend nach ``name`` sortieren)::
 
-    curl -X GET "https://localhost/api/shop/products?order[name]" ... # Kollektion aufsteigend nach ``name`` sortieren.
+    curl -X GET "https://localhost/api/shop/products?order[name]" ...
 
 .. code-block:: JSON
 
