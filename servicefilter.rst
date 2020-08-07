@@ -55,6 +55,8 @@ Der Stringfilter ermöglicht das Filtern nach bestimmten Zeichenketten. Die zu f
 | word_start         | Sucht nach Wörtern, die mit der Zeichenkette beginnen. ``LIKE text% OR LIKE % text%`` |
 +--------------------+---------------------------------------------------------------------------------------+
 
+Setzen Sie bitte noch jeweils ein ``i`` vor die jeweilige Strategie, wenn Sie Unempfindlichkeit gegenüber Groß- und Kleinschreibung herstellen möchten.
+
 Sie senden einen HTTP-POST-Request an den entsprechenden Endpunkt::
 
     curl -X POST "https://localhost/aaas/service/filters?groups[]=filterProperty" ...
@@ -74,7 +76,22 @@ Sie senden einen HTTP-POST-Request an den entsprechenden Endpunkt::
 
 Im obigen Beispiel legen wir einen ``String``-Filter für den entsprechenden Service an und belegen dabei ein Feld mit der ``start``-Match-Strategie.
 
-[BEISPIEL]
+Beispiel zur Verwendung::
+
+    curl -X GET "https://localhost/api/shop/products?name=kern" ... # Alle Produkte, deren Name mit "kern" anfangen.
+
+.. code-block:: JSON
+
+    [
+        {
+            "id": 6,
+            "name": "Kernbohrer",
+            "price": "250.00",
+            "isInStock": true,
+            "createdAt": "2020-08-21T00:00:00+02:00",
+            "transportFees": null
+        }
+    ]
 
 Datefilter
 ^^^^^^^^^^
@@ -125,7 +142,63 @@ Sie senden einen HTTP-POST-Request an den entsprechenden Endpunkt::
       ]
     }
 
-[BEISPIEL]
+Beispiel zur Verwendung::
+
+    curl -X GET "https://localhost/api/shop/products?createdAt[before]=2020-08-15" ... # Alle Produkte, die vor dem 15.08.2020 erstellt wurde.
+
+.. code-block:: JSON
+
+    [
+        {
+            "id": 1,
+            "name": "Tieflochbohrer",
+            "price": "199.00",
+            "isInStock": true,
+            "createdAt": "2020-08-11T00:00:00+02:00",
+            "transportFees": null
+        },
+        {
+            "id": 2,
+            "name": "Spiralbohrer",
+            "price": "99.99",
+            "isInStock": true,
+            "createdAt": "2020-08-07T00:00:00+02:00",
+            "transportFees": "10"
+        }
+    ]
+
+Beispiel zur Verwendung::
+
+    curl -X GET "https://localhost/api/shop/products?createdAt[after]=2020-08-20&createdAt[before_strictly]=2020-09-01" ... # Alle Produkte, die nach dem 20.08.2020 und einschließlich vor dem 01.09.2020 erstellt wurde.
+
+.. code-block:: JSON
+
+    [
+        {
+            "id": 3,
+            "name": "Aufbohrer",
+            "price": "40.00",
+            "isInStock": false,
+            "createdAt": "2020-08-20T00:00:00+02:00",
+            "transportFees": null
+        },
+        {
+            "id": 5,
+            "name": "Festmaß-Aufbohrer",
+            "price": "20.00",
+            "isInStock": true,
+            "createdAt": "2020-09-01T00:00:00+02:00",
+            "transportFees": "35"
+        },
+        {
+            "id": 6,
+            "name": "Kernbohrer",
+            "price": "250.00",
+            "isInStock": true,
+            "createdAt": "2020-08-21T00:00:00+02:00",
+            "transportFees": null
+        }
+    ]
 
 Booleanfilter
 ^^^^^^^^^^^^^
@@ -146,7 +219,31 @@ Der Booleanfilter ermöglicht das Filtern nach ``true``- oder ``false``-Werten. 
       ]
     }
 
-[BEISPIEL]
+Beispiel zur Verwendung::
+
+    curl -X GET "https://localhost/api/shop/products?isInStock=false" ... # Alle Produkte, für die ``isInStock`` auf ``false`` gesetzt ist.
+
+.. code-block:: JSON
+
+    [
+        {
+            "id": 3,
+            "name": "Aufbohrer",
+            "price": "40.00",
+            "isInStock": false,
+            "createdAt": "2020-08-20T00:00:00+02:00",
+            "transportFees": null
+        },
+        {
+            "id": 4,
+            "name": "VHM-Stufenbohrer",
+            "price": "20.00",
+            "isInStock": false,
+            "createdAt": "2020-08-18T00:00:00+02:00",
+            "transportFees": null
+        }
+    ]
+
 
 Numericfilter
 ^^^^^^^^^^^^^
@@ -167,7 +264,31 @@ Der Numericfilter ermöglicht das Filtern nach Werten auf numerischen Feldern::
       ]
     }
 
-[BEISPIEL]
+Beispiel zur Verwendung::
+
+    curl -X GET "https://localhost/api/shop/products?price=20" ... # Alle Produkte, deren Produktpreis ``20`` beträgt.
+
+.. code-block:: JSON
+
+    [
+        {
+            "id": 4,
+            "name": "VHM-Stufenbohrer",
+            "price": "20.00",
+            "isInStock": false,
+            "createdAt": "2020-08-18T00:00:00+02:00",
+            "transportFees": null
+        },
+        {
+            "id": 5,
+            "name": "Festmaß-Aufbohrer",
+            "price": "20.00",
+            "isInStock": true,
+            "createdAt": "2020-09-01T00:00:00+02:00",
+            "transportFees": "35"
+        }
+    ]
+
 
 Rangefilter
 ^^^^^^^^^^^
@@ -206,7 +327,31 @@ Sie senden einen HTTP-Post-Request an den entsprechenden Endpunkt::
       ]
     }
 
-[BEISPIEL]
+Beispiel zur Verwendung::
+
+    curl -X GET "https://localhost/api/shop/products?price[gt]=150&price[lt]=300" ... # Alle Produkte mit einer Preisspanne zwischen 150 und 300
+
+.. code-block:: JSON
+
+    [
+        {
+            "id": 1,
+            "name": "Tieflochbohrer",
+            "price": "199.00",
+            "isInStock": true,
+            "createdAt": "2020-08-11T00:00:00+02:00",
+            "transportFees": null
+        },
+        {
+            "id": 6,
+            "name": "Kernbohrer",
+            "price": "250.00",
+            "isInStock": true,
+            "createdAt": "2020-08-21T00:00:00+02:00",
+            "transportFees": null
+        }
+    ]
+
 
 Existsfilter
 ^^^^^^^^^^^^
@@ -237,7 +382,30 @@ Sie senden einen HTTP-Post-Request an den entsprechenden Endpunkt::
       ]
     }
 
-[BEISPIEL]
+Beispiel zur Verwendung::
+
+    curl -X GET "https://localhost/api/shop/products?exists[transportFees]=true" ... # Alle Produkte, bei denen ``transportFees`` nicht auf ``null`` gesetzt ist.
+
+.. code-block:: JSON
+
+    [
+        {
+            "id": 2,
+            "name": "Spiralbohrer",
+            "price": "99.99",
+            "isInStock": true,
+            "createdAt": "2020-08-07T00:00:00+02:00",
+            "transportFees": "10"
+        },
+        {
+            "id": 5,
+            "name": "Festmaß-Aufbohrer",
+            "price": "20.00",
+            "isInStock": true,
+            "createdAt": "2020-09-01T00:00:00+02:00",
+            "transportFees": "35"
+        }
+    ]
 
 Orderfilter
 ^^^^^^^^^^^
@@ -271,4 +439,60 @@ Sie können auch eine Standard-Sortierreihenfolge festlegen, indem Sie als Wert 
 
 Beachten Sie bitte, dass wir im Request oben ``value`` auf ``ASC`` gesetzt haben. ``?order[field]`` sortiert später also automatisch aufsteigend und erwartet dementsprechend keinen Wert für den Parameter.
 
-[BEISPIEL]
+Beispiel zur Verwendung::
+
+    curl -X GET "https://localhost/api/shop/products?order[name]" ... # Kollektion aufsteigend nach ``name`` sortieren.
+
+.. code-block:: JSON
+
+    [
+        {
+            "id": 3,
+            "name": "Aufbohrer",
+            "price": "40.00",
+            "isInStock": false,
+            "createdAt": "2020-08-20T00:00:00+02:00",
+            "transportFees": null
+        },
+        {
+            "id": 5,
+            "name": "Festmaß-Aufbohrer",
+            "price": "20.00",
+            "isInStock": true,
+            "createdAt": "2020-09-01T00:00:00+02:00",
+            "transportFees": "35"
+        },
+        {
+            "id": 6,
+            "name": "Kernbohrer",
+            "price": "250.00",
+            "isInStock": true,
+            "createdAt": "2020-08-21T00:00:00+02:00",
+            "transportFees": null
+        },
+        {
+            "id": 2,
+            "name": "Spiralbohrer",
+            "price": "99.99",
+            "isInStock": true,
+            "createdAt": "2020-08-07T00:00:00+02:00",
+            "transportFees": "10"
+        },
+        {
+            "id": 1,
+            "name": "Tieflochbohrer",
+            "price": "199.00",
+            "isInStock": true,
+            "createdAt": "2020-08-11T00:00:00+02:00",
+            "transportFees": null
+        },
+        {
+            "id": 4,
+            "name": "VHM-Stufenbohrer",
+            "price": "20.00",
+            "isInStock": false,
+            "createdAt": "2020-08-18T00:00:00+02:00",
+            "transportFees": null
+        }
+    ]
+
