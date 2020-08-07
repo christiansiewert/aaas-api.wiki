@@ -215,11 +215,13 @@ Der Existsfilter filtert eine Kollektion nach annullierbaren Feldern. Wenn einer
 
 Die Syntax bei der späteren Verwendung unterscheidet sich ein wenig von den vorangegangen Beispielen:
 
-+------------------------------------------------------------------------------------------------------------+
-|    **Parameter**                                                                                           |
-+------------------------------------------------------------------------------------------------------------+
-| ``?exists[field]=<true|false|1|0>``                                                                        |
 +--------------------+---------------------------------------------------------------------------------------+
+|    **Parameter**   |                **Definition**                                                         |
++--------------------+---------------------------------------------------------------------------------------+
+| exists             | Sie übergeben noch den Feldnamen: ``?exists[field]=<true|false|1|0>``                 |
++--------------------+---------------------------------------------------------------------------------------+
+
+Sie senden einen HTTP-Post-Request an den entsprechenden Endpunkt::
 
     curl -X POST "https://localhost/aaas/service/filters?groups[]=filterProperty" ...
 
