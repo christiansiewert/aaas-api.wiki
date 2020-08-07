@@ -86,13 +86,13 @@ Beim Abfragen können Sie später folgende HTTP-Query-Parameter setzen:
 +--------------------+---------------------------------------------------------------------------------------+
 |    **Parameter**   |                **Definition**                                                         |
 +--------------------+---------------------------------------------------------------------------------------+
-| after              | Feldwert liegt nach dem Datum (Inkl. Datum). ``?field.name[after]=date``              |
+| after              | Feldwert liegt nach dem Datum (Inkl. Datum). ``?field.property[after]=date``          |
 +--------------------+---------------------------------------------------------------------------------------+
-| before             | Feldwert liegt vor dem Datum (Inkl. Datum). ``?field.name[before]=date``              |
+| before             | Feldwert liegt vor dem Datum (Inkl. Datum). ``?field.property[before]=date``          |
 +--------------------+---------------------------------------------------------------------------------------+
-| strictly_after     | Feldwert liegt nach dem Datum (Exkl. Datum). ``?field.name[strictly_after]=date``     |
+| strictly_after     | Feldwert liegt nach dem Datum (Exkl. Datum). ``?field.property[strictly_after]=date`` |
 +--------------------+---------------------------------------------------------------------------------------+
-| strictly_before    | Feldwert liegt vor dem Datum (Exkl. Datum). ``?field.name[strictly_before]=date``     |
+| strictly_before    | Feldwert liegt vor dem Datum (Exkl. Datum). ``?field.property[strictly_before]=date`` |
 +--------------------+---------------------------------------------------------------------------------------+
 
 Wenn das Servicefeld ``null`` beinhalten kann, dann können Sie entsprechende Datensätze inkludieren oder exkludieren. Setzen Sie dafür beim Anlegen der entsprechenden ``filterProperty`` den Wert für ``value`` einfach auf einen der folgenden Werte:
@@ -179,15 +179,15 @@ Bei der späteren Verwendung können Sie einen der folgenden Parameter setzen. S
 +--------------------+---------------------------------------------------------------------------------------+
 |    **Parameter**   |                **Definition**                                                         |
 +--------------------+---------------------------------------------------------------------------------------+
-| lt                 | Feldwert ist kleiner als Wert. ``?field.name[lt]=value``                              |
+| lt                 | Feldwert ist kleiner als Wert. ``?field.property[lt]=value``                          |
 +--------------------+---------------------------------------------------------------------------------------+
-| gt                 | Feldwert ist größer als Wert. ``?field.name[gt]=value``                               |
+| gt                 | Feldwert ist größer als Wert. ``?field.property[gt]=value``                           |
 +--------------------+---------------------------------------------------------------------------------------+
-| lte                | Feldwert ist kleiner gleich Wert. ``?field.name[lte]=value``                          |
+| lte                | Feldwert ist kleiner gleich Wert. ``?field.property[lte]=value``                      |
 +--------------------+---------------------------------------------------------------------------------------+
-| gte                | Feldwert ist größer gleich Wert. ``?field.name[gte]=value``                           |
+| gte                | Feldwert ist größer gleich Wert. ``?field.property[gte]=value``                       |
 +--------------------+---------------------------------------------------------------------------------------+
-| between            | Feldwert liegt im Wertebereich. ``?field.name[between]=value1..value2``               |
+| between            | Feldwert liegt im Wertebereich. ``?field.property[between]=value1..value2``           |
 +--------------------+---------------------------------------------------------------------------------------+
 
 Sie senden einen HTTP-Post-Request an den entsprechenden Endpunkt::
@@ -218,7 +218,7 @@ Die Syntax bei der späteren Verwendung unterscheidet sich ein wenig von den vor
 +--------------------+---------------------------------------------------------------------------------------+
 |    **Parameter**   |                **Definition**                                                         |
 +--------------------+---------------------------------------------------------------------------------------+
-| exists             | Sie übergeben noch den Feldnamen: ``?exists[field.name]=<true|false|1|0>``            |
+| exists             | Sie übergeben noch den Feldnamen: ``?exists[field.property]=<true|false|1|0>``        |
 +--------------------+---------------------------------------------------------------------------------------+
 
 Sie senden einen HTTP-Post-Request an den entsprechenden Endpunkt::
@@ -247,9 +247,9 @@ Der Orderfilter ermöglicht das feldbasierte auf- und absteigende Sortieren Ihre
 +--------------------+---------------------------------------------------------------------------------------+
 |    **Parameter**   |                **Definition**                                                         |
 +--------------------+---------------------------------------------------------------------------------------+
-| asc                | Sortiert aufsteigend. ``?order[field.name]=asc``                                      |
+| asc                | Sortiert aufsteigend. ``?order[field.property]=asc``                                  |
 +--------------------+---------------------------------------------------------------------------------------+
-| desc               | Sortiert absteigend. ``?order[field.name]=desc``                                      |
+| desc               | Sortiert absteigend. ``?order[field.property]=desc``                                  |
 +--------------------+---------------------------------------------------------------------------------------+
 
 Sie können auch eine Standard-Sortierreihenfolge festlegen, indem Sie als Wert für ``value`` entweder ``ASC`` oder ``DESC`` festlegen::
