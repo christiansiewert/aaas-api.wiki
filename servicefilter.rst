@@ -95,7 +95,7 @@ Beim Abfragen können Sie später folgende HTTP-Query-Parameter setzen:
 | strictly_before    | Feldwert liegt vor dem Datum (Exkl. Datum). ``?field[strictly_before]=date``          |
 +--------------------+---------------------------------------------------------------------------------------+
 
-Wenn das Servicefeld ``null`` beinhalten kann, dann können Sie entsprechende Datensätze inkludieren oder exkludieren. Setzen Sie dafür beim Anlegen der entsprechenden ``filterProperty`` ``value`` einfach auf einen der folgenden Werte:
+Wenn das Servicefeld ``null`` beinhalten kann, dann können Sie entsprechende Datensätze inkludieren oder exkludieren. Setzen Sie dafür beim Anlegen der entsprechenden ``filterProperty`` den Wert für ``value`` einfach auf einen der folgenden Werte:
 
 +-------------------------------+----------------------------------------------------------------------------+
 |    **Value**                  |                **Definition**                                              |
@@ -138,10 +138,99 @@ Der Booleanfilter ermöglicht das Filtern nach ``true``- oder ``false``-Werten. 
 
     {
       "type": "boolean",
-      "service": "/aaas/repository/services/1",
+      "service": "/aaas/repository/services/3",
       "properties": [
         {
           "field": "/aaas/service/fields/3"
+        }
+      ]
+    }
+
+[BEISPIEL]
+
+Numericfilter
+^^^^^^^^^^^^^
+
+Der Numericfilter ermöglicht das Filtern nach Werten auf numerischen Feldern::
+
+    curl -X POST "https://localhost/aaas/service/filters?groups[]=filterProperty" ...
+
+.. code-block:: JSON
+
+    {
+      "type": "numeric",
+      "service": "/aaas/repository/services/3",
+      "properties": [
+        {
+          "field": "/aaas/service/fields/2"
+        }
+      ]
+    }
+
+[BEISPIEL]
+
+Rangefilter
+^^^^^^^^^^^
+
+Der Rangefilter ermöglicht das Filtern nach Wertebereichen auf numerischen Feldern. Wenn Sie in einem Servicefeld beispielsweise einen Produktpreis persistieren, dann können Sie mithilfe des Rangefilters alle Produkte abfragen, deren Preis in einem bestimmten Bereich liegt.
+
+Bei der späteren Verwendung können Sie einen der folgenden Parameter setzen. Sie können Parameter auch kombinieren.
+
++--------------------+---------------------------------------------------------------------------------------+
+|    **Parameter**   |                **Definition**                                                         |
++--------------------+---------------------------------------------------------------------------------------+
+| lt                 | Feldwert ist kleiner als Wert. ``?field[lt]=value``                                   |
++--------------------+---------------------------------------------------------------------------------------+
+| gt                 | Feldwert ist größer als Wert. ``?field[gt]=value``                                    |
++--------------------+---------------------------------------------------------------------------------------+
+| lte                | Feldwert ist kleiner gleich Wert. ``?field[lte]=value``                               |
++--------------------+---------------------------------------------------------------------------------------+
+| gte                | Feldwert ist größer gleich Wert. ``?field[gte]=value``                                |
++--------------------+---------------------------------------------------------------------------------------+
+| between            | Feldwert liegt im Wertebereich. ``?field[between]=value1..value2``                    |
++--------------------+---------------------------------------------------------------------------------------+
+
+Sie senden einen HTTP-Post-Request an den entsprechenden Endpunkt::
+
+    curl -X POST "https://localhost/aaas/service/filters?groups[]=filterProperty" ...
+
+.. code-block:: JSON
+
+    {
+      "type": "range",
+      "service": "/aaas/repository/services/3",
+      "properties": [
+        {
+          "field": "/aaas/service/fields/2"
+        }
+      ]
+    }
+
+[BEISPIEL]
+
+Existsfilter
+^^^^^^^^^^^^
+
+Der Existsfilter filtert eine Kollektion nach annullierbaren Feldern. Wenn einer Ihrer Services beispielsweise ein ``transportFees``-Feld (Transportgebühren) implementiert, bei welchem ``isNullable`` auf ``true`` gesetzt ist, dann können Sie sich später mithilfe des Existsfilter alle Produkte ausgeben lassen, bei denen das entsprechende Feld auf ungleich ``null`` gesetzt ist.
+
+Die Syntax bei der späteren Verwendung unterscheidet sich ein wenig von den vorangegangen Beispielen:
+
++------------------------------------------------------------------------------------------------------------+
+|    **Parameter**                                                                                           |
++------------------------------------------------------------------------------------------------------------+
+| ``?exists[field]=<true|false|1|0>``                                                                        |
++--------------------+---------------------------------------------------------------------------------------+
+
+    curl -X POST "https://localhost/aaas/service/filters?groups[]=filterProperty" ...
+
+.. code-block:: JSON
+
+    {
+      "type": "exists",
+      "service": "/aaas/repository/services/3",
+      "properties": [
+        {
+          "field": "/aaas/service/fields/5"
         }
       ]
     }
