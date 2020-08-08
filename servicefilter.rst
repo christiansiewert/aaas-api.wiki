@@ -496,3 +496,208 @@ Beispiel zur Verwendung (Kollektion aufsteigend nach ``name`` sortieren)::
         }
     ]
 
+Servicefilter bearbeiten
+------------------------
+
+Sie senden einen HTTP-Put-Request an den entsprechenden Endpunkt und editieren die zu bearbeitenden Felder::
+
+    curl -X PUT "https://localhost/aaas/service/filters/1" ...
+
+.. code-block:: JSON
+
+    {
+      "type": "order"
+    }
+
+.. code-block:: JSON
+
+    {
+        "id": 1,
+        "type": "order",
+        "service": "/aaas/repository/services/3",
+        "properties": [
+            "/aaas/service/filter/properties/1"
+        ]
+    }
+
+Im Beispiel oben ändern wir den Filtertyp auf ``order``.
+
+Servicefilter löschen
+---------------------
+
+Sie senden einen HTTP-Delete-Request an den entsprechenden Endpunkt::
+
+    curl -X DELETE "https://localhost/aaas/service/filters/1" ...
+
+Beachten Sie bitte, dass zugehörige Filtereigenschaften ebenfalls gelöscht werden.
+
+Servicefilter anzeigen
+----------------------
+
+Wenn Sie sich alle Filter anzeigen lassen möchten, die zu einem bestimmten Service gehören, dann können Sie einen entsprechenden HTTP-Query-Parameter verwenden::
+
+    curl -X GET "https://localhost/aaas/service/filters?service=3" ...
+
+.. code-block:: JSON
+
+    [
+        {
+            "id": 1,
+            "type": "string",
+            "service": "/aaas/repository/services/3",
+            "properties": [
+                "/aaas/service/filter/properties/1"
+            ]
+        },
+        {
+            "id": 2,
+            "type": "date",
+            "service": "/aaas/repository/services/3",
+            "properties": [
+                "/aaas/service/filter/properties/2"
+            ]
+        },
+        {
+            "id": 3,
+            "type": "boolean",
+            "service": "/aaas/repository/services/3",
+            "properties": [
+                "/aaas/service/filter/properties/3"
+            ]
+        },
+        {
+            "id": 4,
+            "type": "numeric",
+            "service": "/aaas/repository/services/3",
+            "properties": [
+                "/aaas/service/filter/properties/4"
+            ]
+        },
+        {
+            "id": 5,
+            "type": "range",
+            "service": "/aaas/repository/services/3",
+            "properties": [
+                "/aaas/service/filter/properties/5"
+            ]
+        },
+        {
+            "id": 6,
+            "type": "exists",
+            "service": "/aaas/repository/services/3",
+            "properties": [
+                "/aaas/service/filter/properties/6"
+            ]
+        },
+        {
+            "id": 7,
+            "type": "order",
+            "service": "/aaas/repository/services/3",
+            "properties": [
+                "/aaas/service/filter/properties/7"
+            ]
+        }
+    ]
+
+Serialisierungsgruppen
+----------------------
+
+Sie finden im Folgenden eine Übersicht der verwendeten Serialisierungsgruppen von Servicefiltern:
+
++------------------+------------------------------------------------------------+
+|  **Gruppe**      |                **Definition**                              |
++------------------+------------------------------------------------------------+
+| service          | Serialisiert/Deserialisiert ``service``-Attribute          |
++------------------+------------------------------------------------------------+
+| filterProperty   | Serialisiert/Deserialisiert ``filterProperty``-Attribute   |
++------------------+------------------------------------------------------------+
+
+Serialiserung von Services
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Sie setzen ``groups[]`` auf ``service``::
+
+    curl -X GET "https://localhost/aaas/service/filters/1?groups[]=service" ...
+
+.. code-block:: JSON
+
+    {
+        "id": 1,
+        "type": "string",
+        "service": {
+            "id": 3,
+            "name": "Product",
+            "description": null,
+            "type": "list",
+            "repository": "/aaas/project/repositories/2",
+            "fields": [
+                "/aaas/service/fields/1",
+                "/aaas/service/fields/2",
+                "/aaas/service/fields/3",
+                "/aaas/service/fields/4",
+                "/aaas/service/fields/5"
+            ]
+        },
+        "properties": [
+            "/aaas/service/filter/properties/1"
+        ]
+    }
+
+Serialiserung von Filtereigenschaften
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Sie setzen ``groups[]`` auf ``filterProperty``::
+
+    curl -X GET "https://localhost/aaas/service/filters/1?groups[]=filterProperty" ...
+
+.. code-block:: JSON
+
+    {
+        "id": 1,
+        "type": "string",
+        "service": "/aaas/repository/services/3",
+        "properties": [
+            {
+                "id": 1,
+                "value": "start",
+                "filter": "/aaas/service/filters/1",
+                "field": "/aaas/service/fields/1"
+            }
+        ]
+    }
+
+Deserialiserung von Filtereigenschaften
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Sie setzen ``groups[]`` auf ``filterProperty`` und senden valide Daten::
+
+    curl -X POST "https://localhost/aaas/service/filters/1?groups[]=filterProperty" ...
+
+.. code-block:: JSON
+
+    {
+      "type": "string",
+      "service": "/aaas/repository/services/3",
+      "properties": [
+        {
+          "field": "/aaas/service/fields/1",
+          "value": "partial"
+        }
+      ]
+    }
+
+.. code-block:: JSON
+
+    {
+        "id": 1,
+        "type": "string",
+        "service": "/aaas/repository/services/3",
+        "properties": [
+            {
+                "id": 1,
+                "value": "start",
+                "filter": "/aaas/service/filters/1",
+                "field": "/aaas/service/fields/1"
+            }
+        ]
+    }
