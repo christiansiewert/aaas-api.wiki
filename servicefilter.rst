@@ -55,7 +55,7 @@ Der Stringfilter ermöglicht das Filtern nach bestimmten Zeichenketten. Die zu f
 | word_start         | Sucht nach Wörtern, die mit der Zeichenkette beginnen. ``LIKE text% OR LIKE % text%`` |
 +--------------------+---------------------------------------------------------------------------------------+
 
-Setzen Sie bitte noch jeweils ein ``i`` vor die jeweilige Strategie, wenn Sie Unempfindlichkeit gegenüber Groß- und Kleinschreibung herstellen möchten.
+Setzen Sie bitte noch jeweils ein ``i`` vor die jeweilige Strategie, wenn Sie Unempfindlichkeit gegenüber Groß- und Kleinschreibung herstellen möchten. Beachten Sie aber bitte, dass Kollationen für unsere Datenbanktabellen standardmäßig auf ``utf8mb4_unicode_ci`` gesetzt sind, welche bereits Unempflichkeit gegenüber Groß- und Kleinschreibung implementieren (_ci = case-insensitive).
 
 Sie senden einen HTTP-POST-Request an den entsprechenden Endpunkt::
 
