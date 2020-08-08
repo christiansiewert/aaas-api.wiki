@@ -9,9 +9,9 @@ Mithilfe der ``itemsPerPage``- und ``page``-Parameter können Sie API-Kollektion
 +--------------------+---------------------------------------------------------------------------------------+
 |    **Strategie**   |                **Definition**                                                         |
 +--------------------+---------------------------------------------------------------------------------------+
-| page               | Der Feldwert muss exakt mit der Zeichenkette übereinstimmen. ``LIKE text``            |
+| page               | Mit ``page`` geben Sie die aktuelle Seite an.                                         |
 +--------------------+---------------------------------------------------------------------------------------+
-| itemsPerPage       | Im Feldwert muss die Zeichenkette vorkommen. ``LIKE %text%``                          |
+| itemsPerPage       | Mit ``itemsPerPage`` geben Sie die Anzahl an Datensätzen pro Seite an.                |
 +--------------------+---------------------------------------------------------------------------------------+
 
 Beispiel
