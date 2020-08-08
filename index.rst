@@ -26,6 +26,7 @@ Willkommen zur Dokumentation von *AaaS-API*.
    feldvalidierungen
    feldrelationen
    servicefilter
+   paginierung
    build_api
 
 .. toctree::
