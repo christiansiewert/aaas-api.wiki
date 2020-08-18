@@ -13,6 +13,7 @@ Willkommen zur Dokumentation von *AaaS-API*.
    einfuehrung
    installation
    grundlagen
+   zugriffsrechte
 
 .. toctree::
    :caption: API-Dokumentation
