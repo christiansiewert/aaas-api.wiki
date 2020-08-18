@@ -48,6 +48,23 @@ Sie finden innerhalb der ``.env``-Datei außerdem noch die Umgebungsvariablen ``
 
     $ php bin/console doctrine:migrations:migrate --no-interaction
 
+Sie sollten nun einen Administrator-Account erstellen, über den Sie später HTTP-Anfragen an unsere Ressourcen absetzen und damit Ihre API erstellen können::
+
+    $ php bin/console acl:create-user EMAIL PASSWORD --admin
+
+Nachdem Sie das getan haben, können Sie testweise einen JWT-Zugriffstoken vom Server beziehen::
+
+    curl -X POST -H "Content-Type: application/json" http://localhost/auth/login_check \
+    -d '{ "email" : "EMAIL", "password" : "PASSWORD" }'
+
+Wenn Ihre Zugangsdaten korrekt sind, dann sollte der Server mit einem entsprechenden Token antworten:
+
+.. code-block:: JSON
+
+    {
+        "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpYXQiOcm9sZXMiOlsiUk9MRV9..."
+    }
+
 Sie haben *AaaS-API* damit erfolgreich installiert und können unsere Anwendung nun benutzen.
 
 .. _README.md: https://github.com/christiansiewert/aaas-api/blob/master/README.md
