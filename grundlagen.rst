@@ -20,6 +20,10 @@ Wir separieren die von Ihnen entworfene und von uns erstellte API von unserem Sy
 +-----------------+-----------------------------------------------------------------+
 | /api            | Zugriff auf Ressourcen der von uns generierten API (Ihr System) |
 +-----------------+-----------------------------------------------------------------+
+| /docs           | Swagger, Swagger UI, ReDoc. (Deaktiviert im Produktivbetrieb)   |
++-----------------+-----------------------------------------------------------------+
+| /auth           | Endpunkt für Authentifizierung                                  |
++-----------------+-----------------------------------------------------------------+
 
 HTTP-Clients
 ------------
