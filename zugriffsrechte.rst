@@ -43,7 +43,7 @@ Wenn Ihre Zugangsdaten korrekt sind, dann sollte der Server mit einem entspreche
         "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpYXQiOcm9sZXMiOlsiUk9MRV9..."
     }
 
-Wenn Sie den Token in dekodierter Form betrachten wollen, dann geben wir Ihnen hier ein Beispiel:
+Wenn Sie sich für den Header und Payload des Tokens in dekodierter Form interessieren sollten, dann geben wir Ihnen hier ein Beispiel:
 
 .. code-block:: JSON
 
