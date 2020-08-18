@@ -7,7 +7,7 @@ Zugriffsrechte
 Obschon Sie später für Ihre API entsprechende Zugriffsrechte definieren und implementieren können, integriert auch unsere Anwendung ein angemessenes Rechtesystem. *API as a Service* bietet derzeit zwei Rollen an, die Sie an Ihre Mitarbeiter vergeben können:
 
 +-----------------+------------------------------------------------------------------+
-|  **ROLLE**      |                **Definition**                                    |
+|  **Rolle**      |                **Definition**                                    |
 +-----------------+------------------------------------------------------------------+
 | ROLE_AAAS_USER  | Hat vollen Zugriff, aber nicht auf ``/aaas/system``              |
 +-----------------+------------------------------------------------------------------+
@@ -23,12 +23,12 @@ Sie setzen dafür ein entsprechendes Kommando von Ihrem Terminal ab und ersetzen
 
     $ docker-compose exec php php bin/console acl:create-user EMAIL PASSWORD --admin
 
-Wenn Sie einen Benutzer mit der Rolle ``ROLE_AAAS_USEr`` erstellen möchten, dann lassen Sie ``--admin`` einfach weg.
+Wenn Sie einen Benutzer mit der Rolle ``ROLE_AAAS_USER`` erstellen möchten, dann lassen Sie ``--admin`` einfach weg.
 
 JWT-Zugriffstoken
 -----------------
 
-Unsere Anwendung beinhaltet eine Implementierung von RFC 7519 (JSON Web Token). Mithilfe kryptografischer Algorithmen werden dabei Sicherheitsansprüche (Benutzer, Rollen, etc.) verschlüsselt und anschließend kodiert. Beachten Sie bitte, dass Sie sich an allen Endpunkten unterhalb von ``/aaas`` autorisieren müssen. Sie senden dafür später einen JWT-Zugriffstoken im ``Authoriziation``-HTTP-Header.
+Unsere Anwendung beinhaltet eine Implementierung von RFC 7519 (JSON Web Token). Mithilfe kryptografischer Algorithmen werden dabei Sicherheitsansprüche (Benutzer, Rollen, etc.) verschlüsselt und anschließend kodiert. Beachten Sie bitte, dass Sie sich an allen Endpunkten unterhalb von ``/aaas`` autorisieren müssen. Sie senden dafür später einen JWT-Zugriffstoken im ``Authorization``-HTTP-Header.
 
 Wenn Sie einen Zugriffstoken vom Server beziehen möchten, dann senden Sie eine HTTP-POST-Anfrage an den ``/auth/login_check``-Endpunkt::
 
@@ -69,7 +69,7 @@ Unsere JWT-Zugriffstoken besitzen eine Gültigkeitsdauer von 60 Minuten.
 HTTP-Header
 -----------
 
-Sie senden dann bei allen Anfragen unterhalb unserer ``/aaas``-Ressourcen diesen Zugriffstoken im ``Authoriziation``-HTTP-Header mit und setzen den Wert auf ``Bearer TOKEN``.
+Sie senden dann bei allen Anfragen unterhalb unserer ``/aaas``-Ressourcen diesen Zugriffstoken im ``Authorization``-HTTP-Header mit und setzen den Wert auf ``Bearer TOKEN``.
 
 +------------------+------------------------------------------------------------------+
 |  **HTTP-Header** |                **Wert**                                          |
